@@ -13,12 +13,12 @@ interface ChapterHeroHeaderProps {
   lookbook: LookbookItem[];
 }
 
+const CHAPTER_DEDICATED_HERO: Record<string, string> = {
+  "the-origin": "/images/editorial/hero-origin.jpg",
+};
+
 const CHAPTER_BACKDROP_FALLBACKS: Record<string, string[]> = {
-  "the-origin": [
-    "/images/products/become-oversized-tee-white-back.jpg",
-    "/images/products/begin-regular-tee-red-front.jpg",
-    "/images/products/evolve-hoodie-black-back.jpg",
-  ],
+  "the-origin": ["/images/editorial/hero-origin.jpg"],
   "the-vision": [
     "/images/editorial/hero-chapters.jpg",
     "/images/products/begin-regular-tee-black-back.jpg",
@@ -53,8 +53,14 @@ export function ChapterHeroHeader({
   const [bgIdx, setBgIdx] = useState(0);
   const isReleased = chapter.status === "AVAILABLE";
 
-  // Collect background images from chapter cover, products, lookbook, or chapter fallbacks
+  const dedicatedHero = CHAPTER_DEDICATED_HERO[chapter.slug];
+
+  // Collect background images from dedicated chapter hero, cover, products, lookbook, or fallbacks
   const backdrops = useMemo<string[]>(() => {
+    if (dedicatedHero) {
+      return [dedicatedHero];
+    }
+
     const list: string[] = [];
     const seen = new Set<string>();
 
@@ -80,7 +86,7 @@ export function ChapterHeroHeader({
     }
 
     return list.slice(0, 5);
-  }, [chapter.coverImage, chapter.slug, products, lookbook]);
+  }, [dedicatedHero, chapter.coverImage, chapter.slug, products, lookbook]);
 
   const activeBg = backdrops[bgIdx % backdrops.length];
 
@@ -103,27 +109,30 @@ export function ChapterHeroHeader({
             src={activeBg}
             alt=""
             aria-hidden="true"
-            initial={{ opacity: 0, scale: 1.09 }}
-            animate={{ opacity: 0.42, scale: 1.02 }}
+            initial={{ opacity: 0, scale: 1.07 }}
+            animate={{ opacity: dedicatedHero ? 0.92 : 0.45, scale: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-center sm:object-[center_22%]"
           />
         </AnimatePresence>
 
-        {/* Editorial gradient overlays for crisp text contrast */}
+        {/* Editorial gradient overlays for crisp text contrast while keeping hero visual vivid */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#111111]/92 via-[#111111]/75 to-[#111111]/60"
+          className={`absolute inset-0 ${
+            dedicatedHero
+              ? "bg-gradient-to-r from-[#111111]/82 via-[#111111]/32 to-[#111111]/45"
+              : "bg-gradient-to-r from-[#111111]/92 via-[#111111]/75 to-[#111111]/60"
+          }`}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#111111]/85 via-transparent to-[#111111]/40"
-        />
-        {/* Subtle signature crimson atmospheric glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#C8102E]/18 blur-[120px]"
+          className={`absolute inset-0 ${
+            dedicatedHero
+              ? "bg-gradient-to-t from-[#111111]/70 via-transparent to-[#111111]/25"
+              : "bg-gradient-to-t from-[#111111]/85 via-transparent to-[#111111]/40"
+          }`}
         />
       </div>
 
