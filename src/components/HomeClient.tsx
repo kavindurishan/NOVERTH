@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Lock,
   Layers,
   Sparkles,
@@ -43,32 +45,41 @@ const CHAPTER_CARD_BACKDROPS: Record<string, string> = {
   "the-legacy": "/images/products/evolve-hoodie-black-front.jpg",
 };
 
-const HERO_SLIDES = [
+const HERO_CATEGORY_CONFIG = [
   {
     code: "01",
+    key: "BEGIN",
     tag: "BEGIN // REGULAR FIT",
-    title: "Crimson Origin Tee",
-    subtitle: "Tailored heavyweight cotton in signature NOVERTH red.",
-    image: "/images/products/begin-regular-tee-red-front.jpg",
-    href: "/shop?type=REGULAR_TSHIRT",
+    fallbackTitle: "Crimson Origin Tee",
+    fallbackSubtitle: "Tailored heavyweight cotton in signature NOVERTH red.",
+    fallbackImage: "/images/products/begin-regular-tee-red-front.jpg",
+    shopHref: "/shop?type=REGULAR_TSHIRT",
+    matches: (p: PublicProduct) =>
+      p.productType === "REGULAR_TSHIRT" || (!p.productType && p.category === "T-SHIRTS"),
   },
   {
     code: "02",
+    key: "BECOME",
     tag: "BECOME // OVERSIZED",
-    title: "Become Oversized",
-    subtitle: "Architectural drop-shoulder drape in crisp ivory white.",
-    image: "/images/products/become-oversized-tee-white-back.jpg",
-    href: "/shop?type=OVERSIZED_TSHIRT",
+    fallbackTitle: "Become Oversized",
+    fallbackSubtitle: "Architectural drop-shoulder drape in crisp ivory white.",
+    fallbackImage: "/images/products/become-oversized-tee-white-back.jpg",
+    shopHref: "/shop?type=OVERSIZED_TSHIRT",
+    matches: (p: PublicProduct) =>
+      p.productType === "OVERSIZED_TSHIRT" || (!p.productType && p.category === "OVERSIZED"),
   },
   {
     code: "03",
+    key: "EVOLVE",
     tag: "EVOLVE // HEAVYWEIGHT",
-    title: "Evolve Studio Hoodie",
-    subtitle: "Structured heavyweight fleece engineered for permanence.",
-    image: "/images/products/evolve-hoodie-black-back.jpg",
-    href: "/shop?type=HOODIE",
+    fallbackTitle: "Evolve Studio Hoodie",
+    fallbackSubtitle: "Structured heavyweight fleece engineered for permanence.",
+    fallbackImage: "/images/products/evolve-hoodie-black-back.jpg",
+    shopHref: "/shop?type=HOODIE",
+    matches: (p: PublicProduct) =>
+      p.productType === "HOODIE" || (!p.productType && p.category === "HOODIES"),
   },
-];
+] as const;
 
 const ATELIER_STANDARDS = [
   {
@@ -98,7 +109,8 @@ const ATELIER_STANDARDS = [
 ];
 
 export function HomeClient({ products, chapters, lookbook, settings }: HomeClientProps) {
-  const [heroIdx, setHeroIdx] = useState(0);
+  const [heroCategoryIdx, setHeroCategoryIdx] = useState(0);
+  const [patternIdx, setPatternIdx] = useState(0);
   const [activeChapterIdx, setActiveChapterIdx] = useState(0);
   const [timeLeft, setTimeLeft] = useState<{
     days: number;
@@ -114,13 +126,76 @@ export function HomeClient({ products, chapters, lookbook, settings }: HomeClien
   });
   const heroImageY = useTransform(heroScroll, [0, 1], ["0%", "10%"]);
 
-  // Auto-cycle hero runway showcase
+  const availableProducts = useMemo(
+    () => products.filter((p) => p.status === "AVAILABLE" || !p.status),
+    [products]
+  );
+
+  // Dynamically build BEGIN / BECOME / EVOLVE hero groups from live store products
+  const heroCategoryGroups = useMemo(() => {
+    return HERO_CATEGORY_CONFIG.map((cfg) => {
+      const matched = availableProducts.filter(cfg.matches);
+      const patterns =
+        matched.length > 0
+          ? matched.map((p) => ({
+              id: p.id,
+              title: p.name,
+              subtitle: p.meaning || p.description || cfg.fallbackSubtitle,
+              image: p.backImage || p.frontImage || cfg.fallbackImage,
+              href: `/products/${p.slug}`,
+              designCode: p.designCode,
+            }))
+          : [
+              {
+                id: `fallback-${cfg.code}`,
+                title: cfg.fallbackTitle,
+                subtitle: cfg.fallbackSubtitle,
+                image: cfg.fallbackImage,
+                href: cfg.shopHref,
+                designCode: undefined,
+              },
+            ];
+
+      return {
+        ...cfg,
+        count: matched.length,
+        patterns,
+      };
+    });
+  }, [availableProducts]);
+
+  const activeCategoryGroup = heroCategoryGroups[heroCategoryIdx] || heroCategoryGroups[0];
+  const safePatternIdx = patternIdx % activeCategoryGroup.patterns.length;
+  const activePattern = activeCategoryGroup.patterns[safePatternIdx];
+
+  const handleSelectHeroCategory = (idx: number) => {
+    setHeroCategoryIdx(idx);
+    setPatternIdx(0);
+  };
+
+  const handleStepPattern = (delta: number) => {
+    const total = activeCategoryGroup.patterns.length;
+    if (total <= 1) {
+      setHeroCategoryIdx((prev) => (prev + (delta > 0 ? 1 : -1) + heroCategoryGroups.length) % heroCategoryGroups.length);
+      setPatternIdx(0);
+      return;
+    }
+    setPatternIdx((prev) => (prev + delta + total) % total);
+  };
+
+  // Auto-cycle through every pattern inside BEGIN, then BECOME, then EVOLVE
   useEffect(() => {
-    const timer = setInterval(() => {
-      setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5200);
-    return () => clearInterval(timer);
-  }, []);
+    const currentPatternsCount = activeCategoryGroup.patterns.length;
+    const timer = setTimeout(() => {
+      if (safePatternIdx + 1 < currentPatternsCount) {
+        setPatternIdx(safePatternIdx + 1);
+      } else {
+        setHeroCategoryIdx((prev) => (prev + 1) % heroCategoryGroups.length);
+        setPatternIdx(0);
+      }
+    }, 4500);
+    return () => clearTimeout(timer);
+  }, [heroCategoryIdx, safePatternIdx, activeCategoryGroup.patterns.length, heroCategoryGroups.length]);
 
   // Countdown timer
   useEffect(() => {
@@ -142,50 +217,38 @@ export function HomeClient({ products, chapters, lookbook, settings }: HomeClien
     };
   }, [settings.dropEndDate]);
 
-  const availableProducts = products.filter((p) => p.status === "AVAILABLE");
   const originProducts = availableProducts
     .filter((p) => !p.chapterSlug || p.chapterSlug === "the-origin")
     .slice(0, 3);
   const featuredProducts = availableProducts.slice(0, 6);
-
-  const regularCount = availableProducts.filter(
-    (p) => p.productType === "REGULAR_TSHIRT" || p.category === "T-SHIRTS"
-  ).length;
-  const oversizedCount = availableProducts.filter(
-    (p) => p.productType === "OVERSIZED_TSHIRT" || p.category === "OVERSIZED"
-  ).length;
-  const hoodieCount = availableProducts.filter(
-    (p) => p.productType === "HOODIE" || p.category === "HOODIES"
-  ).length;
 
   const categories = [
     {
       title: "Regular T-Shirts",
       subtitle: "BEGIN — Clean tailored everyday silhouette",
       href: "/shop?type=REGULAR_TSHIRT",
-      image: "/images/products/begin-regular-tee-red-front.jpg",
-      count: regularCount,
+      image: heroCategoryGroups[0].patterns[0].image,
+      count: heroCategoryGroups[0].count,
       tag: "01 // BEGIN",
     },
     {
       title: "Oversized T-Shirts",
       subtitle: "BECOME — Drop-shoulder heavyweight drape",
       href: "/shop?type=OVERSIZED_TSHIRT",
-      image: "/images/products/become-oversized-tee-white-front.jpg",
-      count: oversizedCount,
+      image: heroCategoryGroups[1].patterns[0].image,
+      count: heroCategoryGroups[1].count,
       tag: "02 // BECOME",
     },
     {
       title: "Hoodies",
       subtitle: "EVOLVE — Structured heavyweight studio fleece",
       href: "/shop?type=HOODIE",
-      image: "/images/products/evolve-hoodie-black-back.jpg",
-      count: hoodieCount,
+      image: heroCategoryGroups[2].patterns[0].image,
+      count: heroCategoryGroups[2].count,
       tag: "03 // EVOLVE",
     },
   ];
 
-  const activeSlide = HERO_SLIDES[heroIdx];
   const activeChapter = chapters[activeChapterIdx] || chapters[0];
 
   const countdownUnits = [
@@ -326,70 +389,136 @@ export function HomeClient({ products, chapters, lookbook, settings }: HomeClien
                   <motion.div style={{ y: heroImageY }} className="w-full h-full">
                     <AnimatePresence mode="wait">
                       <motion.img
-                        key={activeSlide.code}
-                        src={activeSlide.image}
-                        alt={activeSlide.title}
+                        key={`${activeCategoryGroup.code}-${activePattern.id}`}
+                        src={activePattern.image}
+                        alt={activePattern.title}
                         initial={{ opacity: 0, scale: 1.05 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.98 }}
-                        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                         className="w-full h-full object-cover"
                       />
                     </AnimatePresence>
                   </motion.div>
 
-                  {/* Top-Left Editorial Tag */}
-                  <div className="absolute top-4 left-4 z-10">
+                  {/* Top-Left Editorial Tag & Top-Right Pattern Controls */}
+                  <div className="absolute top-4 inset-x-4 z-10 flex items-center justify-between gap-2">
                     <span className="px-3 py-1.5 bg-white/95 backdrop-blur-sm border border-[#E7E4DF] font-code text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8102E]">
-                      {activeSlide.tag}
+                      {activeCategoryGroup.tag}
                     </span>
+
+                    {activeCategoryGroup.patterns.length > 1 && (
+                      <div className="flex items-center gap-1 bg-white/95 backdrop-blur-sm border border-[#E7E4DF] p-0.5">
+                        <button
+                          type="button"
+                          onClick={() => handleStepPattern(-1)}
+                          aria-label="Previous pattern"
+                          className="w-7 h-7 flex items-center justify-center text-[#111111] hover:text-[#C8102E] hover:bg-[#FDF2F4] transition-colors cursor-pointer"
+                        >
+                          <ChevronLeft className="w-3.5 h-3.5" />
+                        </button>
+                        <span className="font-code text-[9px] font-semibold tabular-nums tracking-[0.16em] text-[#57534E] px-1.5">
+                          {String(safePatternIdx + 1).padStart(2, "0")}/
+                          {String(activeCategoryGroup.patterns.length).padStart(2, "0")}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleStepPattern(1)}
+                          aria-label="Next pattern"
+                          className="w-7 h-7 flex items-center justify-center text-[#111111] hover:text-[#C8102E] hover:bg-[#FDF2F4] transition-colors cursor-pointer"
+                        >
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {/* Floating Bottom Look Card */}
-                  <div className="absolute inset-x-4 bottom-4 z-10 bg-white/95 backdrop-blur-md border border-[#E7E4DF] p-4 sm:p-5 flex items-center justify-between gap-4">
-                    <div className="min-w-0">
-                      <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#8C8680]">
-                        LOOK {activeSlide.code} / 0{HERO_SLIDES.length}
-                      </p>
-                      <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-[0.02em] text-[#111111] truncate">
-                        {activeSlide.title}
-                      </h2>
-                      <p className="text-xs text-[#57534E] truncate">{activeSlide.subtitle}</p>
+                  <div className="absolute inset-x-4 bottom-4 z-10 bg-white/95 backdrop-blur-md border border-[#E7E4DF] p-4 sm:p-5 space-y-3">
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="min-w-0">
+                        <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#8C8680]">
+                          {activeCategoryGroup.key} — PATTERN{" "}
+                          {String(safePatternIdx + 1).padStart(2, "0")} /{" "}
+                          {String(activeCategoryGroup.patterns.length).padStart(2, "0")}
+                        </p>
+                        <h2 className="font-display text-lg sm:text-xl font-bold uppercase tracking-[0.02em] text-[#111111] truncate">
+                          {activePattern.title}
+                        </h2>
+                        <p className="text-xs text-[#57534E] truncate">{activePattern.subtitle}</p>
+                      </div>
+                      <Link
+                        href={activePattern.href}
+                        className="w-10 h-10 bg-[#C8102E] hover:bg-[#9E0B22] text-white flex items-center justify-center shrink-0 transition-colors"
+                        aria-label={`Explore ${activePattern.title}`}
+                      >
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
                     </div>
-                    <Link
-                      href={activeSlide.href}
-                      className="w-10 h-10 bg-[#C8102E] hover:bg-[#9E0B22] text-white flex items-center justify-center shrink-0 transition-colors"
-                      aria-label={`Explore ${activeSlide.title}`}
-                    >
-                      <ArrowUpRight className="w-4 h-4" />
-                    </Link>
+
+                    {/* Pattern Selector Pills inside the active category */}
+                    {activeCategoryGroup.patterns.length > 1 && (
+                      <div className="flex items-center gap-1.5 pt-2 border-t border-[#E7E4DF]">
+                        {activeCategoryGroup.patterns.map((pat, pIdx) => {
+                          const isPatActive = pIdx === safePatternIdx;
+                          return (
+                            <button
+                              key={pat.id}
+                              type="button"
+                              onClick={() => setPatternIdx(pIdx)}
+                              aria-label={`Show ${pat.title}`}
+                              title={pat.title}
+                              className={`h-1.5 transition-all duration-300 cursor-pointer ${
+                                isPatActive
+                                  ? "flex-[2] bg-[#C8102E]"
+                                  : "flex-1 bg-[#E7E4DF] hover:bg-[#111111]/40"
+                              }`}
+                            />
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
                 </div>
 
-                {/* Slide Switcher Tabs */}
+                {/* Category Switcher Tabs (BEGIN / BECOME / EVOLVE) */}
                 <div className="grid grid-cols-3 gap-2 mt-3">
-                  {HERO_SLIDES.map((slide, idx) => {
-                    const isCurrent = idx === heroIdx;
+                  {heroCategoryGroups.map((group, idx) => {
+                    const isCurrent = idx === heroCategoryIdx;
+                    const displayTitle = isCurrent
+                      ? activePattern.title
+                      : group.patterns[0].title;
                     return (
                       <button
-                        key={slide.code}
+                        key={group.code}
                         type="button"
-                        onClick={() => setHeroIdx(idx)}
+                        onClick={() => handleSelectHeroCategory(idx)}
                         className={`relative text-left px-3 py-2.5 border transition-colors cursor-pointer ${
                           isCurrent
                             ? "bg-[#FDF2F4] border-[#C8102E]"
                             : "bg-[#F8F7F5] border-[#E7E4DF] hover:border-[#111111]/40"
                         }`}
                       >
-                        <span
-                          className={`font-code text-[9px] uppercase tracking-[0.2em] block ${
-                            isCurrent ? "text-[#C8102E] font-semibold" : "text-[#8C8680]"
-                          }`}
-                        >
-                          {slide.code} // {slide.tag.split(" // ")[0]}
-                        </span>
+                        <div className="flex items-center justify-between gap-1">
+                          <span
+                            className={`font-code text-[9px] uppercase tracking-[0.2em] block ${
+                              isCurrent ? "text-[#C8102E] font-semibold" : "text-[#8C8680]"
+                            }`}
+                          >
+                            {group.code} // {group.key}
+                          </span>
+                          <span
+                            className={`font-code text-[8px] tabular-nums uppercase tracking-wider px-1 py-0.5 ${
+                              isCurrent
+                                ? "bg-[#C8102E] text-white"
+                                : "bg-[#E7E4DF]/70 text-[#57534E]"
+                            }`}
+                          >
+                            {group.patterns.length}
+                          </span>
+                        </div>
                         <span className="font-display text-xs font-semibold uppercase text-[#111111] truncate block mt-0.5">
-                          {slide.title}
+                          {displayTitle}
                         </span>
                       </button>
                     );
