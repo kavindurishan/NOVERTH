@@ -8,7 +8,7 @@ import {
   getChapterBySlug,
   getPublicProducts,
 } from "@/lib/db";
-import { ChapterSymbol } from "@/components/ChapterSymbol";
+import { ChapterHeroHeader } from "@/components/ChapterHeroHeader";
 import { ProductCard } from "@/components/ProductCard";
 import { NewsletterSection } from "@/components/NewsletterSection";
 
@@ -54,84 +54,12 @@ export default async function ChapterDetailPage({
 
   return (
     <div className="bg-white text-[#111111]">
-      {/* Editorial Header */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#E7E4DF] bg-[#F8F7F5] overflow-hidden">
-        <div className="relative z-10 max-w-[1280px] mx-auto space-y-8">
-          <Link
-            href="/chapters"
-            className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-[0.22em] text-[#57534E] hover:text-[#C8102E] transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>ALL SEVEN CHAPTERS</span>
-          </Link>
-
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-code text-xs font-semibold uppercase tracking-[0.26em] text-[#C8102E]">
-                  CHAPTER {chapter.number}
-                </span>
-                <span className="text-[#D4CFC8]">/</span>
-                <span
-                  className={`px-3 py-0.5 font-code text-[10px] uppercase tracking-[0.2em] ${
-                    isReleased
-                      ? "bg-[#C8102E] text-white font-semibold"
-                      : "bg-white text-[#57534E] border border-[#E7E4DF]"
-                  }`}
-                >
-                  {isReleased ? chapter.releaseLabel || "AVAILABLE NOW" : "COMING SOON"}
-                </span>
-              </div>
-
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-[-0.02em] text-[#111111]">
-                {chapter.name}
-              </h1>
-
-              <p className="font-editorial italic text-xl sm:text-2xl text-[#57534E]">
-                {chapter.slogan}
-              </p>
-
-              <p className="text-base text-[#57534E] leading-relaxed max-w-2xl pt-1">
-                {chapter.story}
-              </p>
-            </div>
-
-            <div className="lg:col-span-4 flex lg:justify-end">
-              <div className="p-7 bg-white border border-[#E7E4DF] w-full max-w-xs space-y-5">
-                <ChapterSymbol symbolKey={chapter.symbolKey} className="w-12 h-12 text-[#C8102E]" />
-                <div className="space-y-1.5 border-t border-[#E7E4DF] pt-4">
-                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#8C8680]">
-                    MEANING
-                  </p>
-                  <p className="text-sm text-[#111111] font-medium">{chapter.meaning}</p>
-                </div>
-                <div className="space-y-1.5 border-t border-[#E7E4DF] pt-4">
-                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#8C8680]">
-                    SYMBOLISM
-                  </p>
-                  <p className="text-xs text-[#57534E]">{chapter.symbolConcept}</p>
-                </div>
-                <div className="space-y-1.5 border-t border-[#E7E4DF] pt-4">
-                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#8C8680]">
-                    COLOR DIRECTION
-                  </p>
-                  <div className="flex items-center gap-2 pt-1">
-                    {chapter.colorPalette.map((swatch) => (
-                      <span
-                        key={swatch.name}
-                        title={swatch.name}
-                        className="w-4 h-4 rounded-full border border-[#D4CFC8]"
-                        style={{ backgroundColor: swatch.hex }}
-                      />
-                    ))}
-                  </div>
-                  <p className="text-xs text-[#57534E]">{chapter.colorDirection}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Cinematic Editorial Header with Background & Photo Collection */}
+      <ChapterHeroHeader
+        chapter={chapter}
+        products={products}
+        lookbook={chapterLookbook}
+      />
 
       {/* Sub-Designs */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E7E4DF] bg-white">
