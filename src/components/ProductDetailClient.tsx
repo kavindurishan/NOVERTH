@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   Heart,
@@ -55,7 +56,7 @@ export function ProductDetailClient({
   const [zoomOpen, setZoomOpen] = useState(false);
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
   const [selectedSize, setSelectedSize] = useState(product.sizes[1] || product.sizes[0] || "M");
-  const [selectedColor, setSelectedColor] = useState(product.colors[0] || "Obsidian Black");
+  const [selectedColor, setSelectedColor] = useState(product.colors[0] || "Black");
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
 
@@ -66,10 +67,10 @@ export function ProductDetailClient({
 
   const getSwatchHex = (colorName: string) => {
     const c = colorName.toLowerCase();
-    if (c.includes("white") || c.includes("ivory")) return "#F5F5F5";
+    if (c.includes("white") || c.includes("ivory")) return "#FFFFFF";
     if (c.includes("navy") || c.includes("blue")) return "#14243D";
-    if (c.includes("red") || c.includes("crimson") || c.includes("burgundy")) return "#B91C1C";
-    if (c.includes("grey") || c.includes("gray") || c.includes("charcoal")) return "#4B5563";
+    if (c.includes("red") || c.includes("crimson") || c.includes("burgundy")) return "#C8102E";
+    if (c.includes("grey") || c.includes("gray") || c.includes("charcoal")) return "#57534E";
     return "#111111";
   };
 
@@ -92,13 +93,13 @@ export function ProductDetailClient({
   };
 
   return (
-    <div className="bg-[#07090F] text-[#F5F5F5]">
+    <div className="bg-white text-[#111111]">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         {/* Breadcrumb */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b border-[#E7E4DF]">
           <Link
             href="/shop"
-            className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-[0.2em] text-[#BFC3C9] hover:text-[#F5F5F5]"
+            className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-[0.2em] text-[#57534E] hover:text-[#C8102E] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>BACK TO SHOP</span>
@@ -106,7 +107,7 @@ export function ProductDetailClient({
           {chapter && (
             <Link
               href={`/chapters/${chapter.slug}`}
-              className="font-code text-xs uppercase tracking-[0.2em] text-[#BFC3C9] hover:text-[#F5F5F5]"
+              className="font-code text-xs uppercase tracking-[0.2em] text-[#C8102E] hover:underline"
             >
               CHAPTER {chapter.number} — {chapter.name}
             </Link>
@@ -119,19 +120,26 @@ export function ProductDetailClient({
           <div className="lg:col-span-7 space-y-4">
             <div
               onClick={() => setZoomOpen(true)}
-              className="group relative aspect-[4/5] bg-[#121215] border border-[#363636] overflow-hidden cursor-zoom-in"
+              className="group relative aspect-[4/5] bg-[#F4F2EF] border border-[#E7E4DF] overflow-hidden cursor-zoom-in"
             >
-              <img
-                src={images[activeIdx]?.url}
-                alt={`${product.name} — ${images[activeIdx]?.label}`}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={images[activeIdx]?.url}
+                  src={images[activeIdx]?.url}
+                  alt={`${product.name} — ${images[activeIdx]?.label}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </AnimatePresence>
               <button
                 type="button"
                 aria-label="Zoom image"
-                className="absolute bottom-4 right-4 p-2.5 bg-[#0D0D0D]/85 border border-[#363636] text-[#F5F5F5] flex items-center gap-1.5 font-code text-[10px] uppercase tracking-widest cursor-pointer"
+                className="absolute bottom-4 right-4 px-3 py-2 bg-white/95 border border-[#E7E4DF] text-[#111111] flex items-center gap-1.5 font-code text-[10px] uppercase tracking-widest cursor-pointer"
               >
-                <ZoomIn className="w-3.5 h-3.5" />
+                <ZoomIn className="w-3.5 h-3.5 text-[#C8102E]" />
                 <span>ZOOM</span>
               </button>
             </div>
@@ -143,10 +151,10 @@ export function ProductDetailClient({
                     key={img.label + idx}
                     type="button"
                     onClick={() => setActiveIdx(idx)}
-                    className={`border p-1.5 bg-[#121215] text-left transition-colors cursor-pointer ${
+                    className={`border p-1.5 bg-[#F8F7F5] text-left transition-colors cursor-pointer ${
                       activeIdx === idx
-                        ? "border-[#F5F5F5]"
-                        : "border-[#363636]/70 hover:border-[#BFC3C9]"
+                        ? "border-[#C8102E]"
+                        : "border-[#E7E4DF] hover:border-[#111111]"
                     }`}
                   >
                     <img
@@ -154,7 +162,7 @@ export function ProductDetailClient({
                       alt={img.label}
                       className="w-full aspect-[4/5] object-cover mb-1.5"
                     />
-                    <span className="block font-code text-[9px] uppercase tracking-widest text-[#BFC3C9] truncate">
+                    <span className="block font-code text-[9px] uppercase tracking-widest text-[#57534E] truncate">
                       {img.label}
                     </span>
                   </button>
@@ -165,94 +173,61 @@ export function ProductDetailClient({
 
           {/* Right: Details */}
           <div className="lg:col-span-5 space-y-7">
-            {/* Title & Price */}
-            <div className="border-b border-white/10 pb-6 space-y-3">
-              <div className="flex flex-wrap items-center gap-2 font-code text-[11px] uppercase tracking-[0.22em] text-[#BFC3C9]">
+            <div className="border-b border-[#E7E4DF] pb-6 space-y-3">
+              <div className="flex flex-wrap items-center gap-2 font-code text-[10px] uppercase tracking-[0.22em]">
                 {product.designCode && (
-                  <span className="px-2 py-0.5 bg-[#0095FF]/15 border border-[#0095FF]/40 text-[#0095FF]">
+                  <span className="px-2 py-0.5 bg-[#FDF2F4] border border-[#F5C6CE] text-[#C8102E] font-semibold">
                     {product.designCode}
                   </span>
                 )}
-                <span className="px-2 py-0.5 bg-[#C9B382]/15 border border-[#C9B382]/40 text-[#C9B382]">
-                  STRICTLY LIMITED RUN
+                <span className="text-[#8C8680]">
+                  {product.chapterName || "CHAPTER 01 — THE ORIGIN"}
                 </span>
-                <span>{product.chapterName || "CHAPTER 01 — THE ORIGIN"}</span>
               </div>
 
-              <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#F5F5F5]">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.01em] text-[#111111]">
                 {product.name}
               </h1>
 
               <div className="flex items-baseline gap-3 pt-1 font-code">
-                <span className="text-2xl font-semibold text-[#F5F5F5]">
+                <span className="text-2xl font-bold text-[#111111]">
                   LKR {product.price.toLocaleString()}.00
                 </span>
                 {product.compareAtPrice && product.compareAtPrice > product.price && (
-                  <span className="text-sm text-[#BFC3C9]/50 line-through">
+                  <span className="text-sm text-[#8C8680] line-through">
                     LKR {product.compareAtPrice.toLocaleString()}.00
                   </span>
                 )}
               </div>
 
-              {/* Strictly Limited Stock Allocation Telemetry */}
-              <div className="p-4 bg-[#0C101A] border border-white/10 space-y-2.5 mt-2">
-                <div className="flex items-center justify-between gap-2 font-code text-[11px] uppercase tracking-[0.18em]">
-                  {!isPurchasable ? (
-                    <span className="text-[#0095FF]">COMING SOON (UNRELEASED)</span>
-                  ) : outOfStock ? (
-                    <span className="text-rose-400 font-semibold">VAULTED • SOLD OUT</span>
-                  ) : isLowStock ? (
-                    <span className="text-rose-400 font-semibold">
-                      LOW STOCK — SELLING FAST
-                    </span>
-                  ) : (
-                    <span className="text-emerald-400 font-semibold">
-                      LIMITED STOCK AVAILABLE
-                    </span>
-                  )}
-                  <span className="text-[10px] text-[#C9B382]">NO RESTOCKS</span>
-                </div>
-                {isPurchasable && (
-                  <div className="h-1.5 w-full bg-white/10 overflow-hidden">
-                    <div
-                      className={`h-full ${
-                        outOfStock
-                          ? "bg-rose-600"
-                          : isLowStock
-                            ? "bg-gradient-to-r from-amber-400 to-rose-500"
-                            : "bg-gradient-to-r from-[#0095FF] to-[#C9B382]"
-                      }`}
-                      style={{
-                        width: outOfStock ? "100%" : isLowStock ? "86%" : "68%",
-                      }}
-                    />
-                  </div>
+              <div className="pt-1 flex items-center gap-2 font-code text-[11px] uppercase tracking-[0.18em]">
+                {!isPurchasable ? (
+                  <span className="text-[#57534E]">COMING SOON</span>
+                ) : outOfStock ? (
+                  <span className="text-[#C8102E] font-semibold">SOLD OUT • VAULTED</span>
+                ) : isLowStock ? (
+                  <span className="text-[#C8102E] font-semibold">LOW STOCK — LIMITED RUN</span>
+                ) : (
+                  <span className="text-[#111111]">IN STOCK — LIMITED EDITION</span>
                 )}
-                <p className="font-code text-[10px] text-[#BFC3C9]/75 tracking-wider">
-                  {outOfStock
-                    ? "This limited pressing has sold out and is permanently archived."
-                    : "Once this limited batch sells out, this design will never be restocked."}
-                </p>
               </div>
             </div>
 
-            {/* Product Meaning */}
             {product.meaning && (
-              <div className="p-4 bg-[#121215] border-l-2 border-[#F5F5F5] space-y-1.5">
-                <span className="font-code text-[10px] uppercase tracking-[0.22em] text-[#BFC3C9]">
+              <div className="p-4 bg-[#FDF2F4] border-l-2 border-[#C8102E] space-y-1">
+                <span className="font-code text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8102E]">
                   DESIGN MEANING
                 </span>
-                <p className="text-sm text-[#F5F5F5]/90 leading-relaxed">{product.meaning}</p>
+                <p className="text-sm text-[#111111] leading-relaxed">{product.meaning}</p>
               </div>
             )}
 
-            <p className="text-sm text-[#BFC3C9] leading-relaxed">{product.description}</p>
+            <p className="text-sm text-[#57534E] leading-relaxed">{product.description}</p>
 
-            {/* Conditional Story Card Notice — ONLY when actually included */}
             {product.includesStoryCard && (
-              <div className="flex items-center gap-3 p-3.5 bg-[#14243D]/40 border border-[#BFC3C9]/30">
-                <Sparkles className="w-4 h-4 text-[#F5F5F5] shrink-0" />
-                <span className="font-code text-xs tracking-wider text-[#F5F5F5]">
+              <div className="flex items-center gap-3 p-3.5 bg-[#F8F7F5] border border-[#E7E4DF]">
+                <Sparkles className="w-4 h-4 text-[#C8102E] shrink-0" />
+                <span className="font-code text-xs tracking-wider text-[#111111]">
                   Includes an exclusive Chapter 01 Story Card.
                 </span>
               </div>
@@ -260,8 +235,8 @@ export function ProductDetailClient({
 
             {/* Color Selector */}
             <div className="space-y-2.5">
-              <span className="block font-code text-[11px] uppercase tracking-[0.2em] text-[#BFC3C9]">
-                COLOR: <span className="text-[#F5F5F5]">{selectedColor}</span>
+              <span className="block font-code text-[11px] uppercase tracking-[0.2em] text-[#57534E]">
+                COLOR: <span className="text-[#111111] font-semibold">{selectedColor}</span>
               </span>
               <div className="flex flex-wrap gap-2">
                 {product.colors.map((c) => (
@@ -271,12 +246,12 @@ export function ProductDetailClient({
                     onClick={() => setSelectedColor(c)}
                     className={`inline-flex items-center gap-2 px-4 py-2 font-code text-xs uppercase border transition-all cursor-pointer ${
                       selectedColor === c
-                        ? "bg-[#0095FF]/15 text-[#F5F5F5] border-[#0095FF] ring-1 ring-[#0095FF] font-semibold"
-                        : "bg-[#0C101A] border-white/15 text-[#BFC3C9] hover:border-white/50"
+                        ? "bg-[#FDF2F4] text-[#C8102E] border-[#C8102E] font-semibold"
+                        : "bg-white border-[#E7E4DF] text-[#57534E] hover:border-[#111111]"
                     }`}
                   >
                     <span
-                      className="w-3 h-3 rounded-full border border-white/35"
+                      className="w-3 h-3 rounded-full border border-[#D4CFC8]"
                       style={{ backgroundColor: getSwatchHex(c) }}
                     />
                     <span>{c}</span>
@@ -288,13 +263,13 @@ export function ProductDetailClient({
             {/* Size Selector */}
             <div className="space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="font-code text-[11px] uppercase tracking-[0.2em] text-[#BFC3C9]">
-                  SIZE: <span className="text-[#F5F5F5]">{selectedSize}</span>
+                <span className="font-code text-[11px] uppercase tracking-[0.2em] text-[#57534E]">
+                  SIZE: <span className="text-[#111111] font-semibold">{selectedSize}</span>
                 </span>
                 <button
                   type="button"
                   onClick={() => setSizeGuideOpen(true)}
-                  className="inline-flex items-center gap-1.5 font-code text-[11px] uppercase tracking-wider text-[#BFC3C9] hover:text-[#F5F5F5] underline underline-offset-4 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 font-code text-[11px] uppercase tracking-wider text-[#57534E] hover:text-[#C8102E] underline underline-offset-4 cursor-pointer"
                 >
                   <Ruler className="w-3.5 h-3.5" />
                   <span>SIZE GUIDE</span>
@@ -308,8 +283,8 @@ export function ProductDetailClient({
                     onClick={() => setSelectedSize(s)}
                     className={`py-2.5 font-code text-xs uppercase border transition-all cursor-pointer ${
                       selectedSize === s
-                        ? "bg-[#0095FF]/15 text-[#F5F5F5] border-[#0095FF] ring-1 ring-[#0095FF] font-semibold"
-                        : "bg-[#0C101A] border-white/15 text-[#BFC3C9] hover:border-white/50"
+                        ? "bg-[#C8102E] text-white border-[#C8102E] font-semibold"
+                        : "bg-white border-[#E7E4DF] text-[#111111] hover:border-[#111111]"
                     }`}
                   >
                     {s}
@@ -322,24 +297,26 @@ export function ProductDetailClient({
             <div className="space-y-3 pt-2">
               {isPurchasable && !outOfStock && (
                 <div className="flex items-center gap-4">
-                  <span className="font-code text-[11px] uppercase tracking-[0.2em] text-[#BFC3C9]">
+                  <span className="font-code text-[11px] uppercase tracking-[0.2em] text-[#57534E]">
                     QUANTITY
                   </span>
-                  <div className="inline-flex items-center border border-[#363636]">
+                  <div className="inline-flex items-center border border-[#E7E4DF] bg-[#F8F7F5]">
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                       aria-label="Decrease quantity"
-                      className="p-2.5 text-[#BFC3C9] hover:text-[#F5F5F5] cursor-pointer"
+                      className="p-2.5 text-[#57534E] hover:text-[#111111] cursor-pointer"
                     >
                       <Minus className="w-3.5 h-3.5" />
                     </button>
-                    <span className="px-4 font-code text-xs text-[#F5F5F5]">{quantity}</span>
+                    <span className="px-4 font-code text-xs font-semibold text-[#111111]">
+                      {quantity}
+                    </span>
                     <button
                       type="button"
                       onClick={() => setQuantity((q) => Math.min(maxQty, q + 1))}
                       aria-label="Increase quantity"
-                      className="p-2.5 text-[#BFC3C9] hover:text-[#F5F5F5] cursor-pointer"
+                      className="p-2.5 text-[#57534E] hover:text-[#111111] cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                     </button>
@@ -352,7 +329,7 @@ export function ProductDetailClient({
                   type="button"
                   disabled={!isPurchasable || outOfStock}
                   onClick={handleAddToCart}
-                  className="flex-1 py-4 bg-[#0095FF] hover:bg-[#0080E6] disabled:bg-[#1E2433] disabled:text-[#BFC3C9]/50 text-white font-subheading text-xs font-semibold uppercase tracking-[0.22em] inline-flex items-center justify-center gap-2 transition-all shadow-[0_0_28px_rgba(0,149,255,0.28)] cursor-pointer disabled:cursor-not-allowed disabled:shadow-none"
+                  className="flex-1 py-4 bg-[#C8102E] hover:bg-[#9E0B22] disabled:bg-[#E7E4DF] disabled:text-[#8C8680] text-white font-subheading text-xs font-semibold uppercase tracking-[0.22em] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed"
                 >
                   {addedFeedback ? (
                     <>
@@ -366,7 +343,7 @@ export function ProductDetailClient({
                   ) : (
                     <>
                       <ShoppingBag className="w-4 h-4" />
-                      <span>ADD LIMITED PIECE TO BAG</span>
+                      <span>ADD TO BAG</span>
                     </>
                   )}
                 </button>
@@ -387,8 +364,8 @@ export function ProductDetailClient({
                   aria-label="Toggle Wishlist"
                   className={`px-4 border flex items-center justify-center transition-colors cursor-pointer ${
                     wishlisted
-                      ? "border-[#F5F5F5] bg-[#14243D] text-[#F5F5F5]"
-                      : "border-[#363636] text-[#BFC3C9] hover:border-[#F5F5F5]"
+                      ? "border-[#C8102E] bg-[#FDF2F4] text-[#C8102E]"
+                      : "border-[#E7E4DF] text-[#57534E] hover:border-[#C8102E] hover:text-[#C8102E]"
                   }`}
                 >
                   <Heart className={`w-4 h-4 ${wishlisted ? "fill-current" : ""}`} />
@@ -396,44 +373,44 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            {/* Technical Specs & Care */}
-            <div className="border-t border-[#363636]/70 pt-6 space-y-4 text-xs">
+            {/* Specs */}
+            <div className="border-t border-[#E7E4DF] pt-6 space-y-4 text-xs">
               <div className="grid grid-cols-2 gap-4">
-                <div className="p-3.5 bg-[#121215] border border-[#363636]/60">
-                  <span className="font-code text-[10px] uppercase tracking-widest text-[#BFC3C9]/65 block mb-1">
-                    FABRIC COMPOSITION
+                <div className="p-3.5 bg-[#F8F7F5] border border-[#E7E4DF]">
+                  <span className="font-code text-[10px] uppercase tracking-widest text-[#8C8680] block mb-1">
+                    FABRIC
                   </span>
-                  <span className="text-[#F5F5F5]">{product.fabric}</span>
+                  <span className="text-[#111111] font-medium">{product.fabric}</span>
                 </div>
-                <div className="p-3.5 bg-[#121215] border border-[#363636]/60">
-                  <span className="font-code text-[10px] uppercase tracking-widest text-[#BFC3C9]/65 block mb-1">
+                <div className="p-3.5 bg-[#F8F7F5] border border-[#E7E4DF]">
+                  <span className="font-code text-[10px] uppercase tracking-widest text-[#8C8680] block mb-1">
                     WEIGHT / GSM
                   </span>
-                  <span className="text-[#F5F5F5]">
+                  <span className="text-[#111111] font-medium">
                     {product.gsm
                       ? product.gsm
                       : product.productType === "HOODIE"
-                        ? "330 GSM (Target — Unconfirmed)"
-                        : "220 GSM (Target — Unconfirmed)"}
+                        ? "330 GSM"
+                        : "220 GSM"}
                   </span>
                 </div>
               </div>
 
               {product.fit && (
-                <div className="p-3.5 bg-[#121215] border border-[#363636]/60">
-                  <span className="font-code text-[10px] uppercase tracking-widest text-[#BFC3C9]/65 block mb-1">
+                <div className="p-3.5 bg-[#F8F7F5] border border-[#E7E4DF]">
+                  <span className="font-code text-[10px] uppercase tracking-widest text-[#8C8680] block mb-1">
                     FIT INFORMATION
                   </span>
-                  <span className="text-[#F5F5F5]">{product.fit}</span>
+                  <span className="text-[#111111]">{product.fit}</span>
                 </div>
               )}
 
               {product.careInstructions && product.careInstructions.length > 0 && (
-                <div className="p-4 bg-[#121215] border border-[#363636]/60 space-y-2">
-                  <span className="font-code text-[10px] uppercase tracking-widest text-[#BFC3C9]/65 block">
+                <div className="p-4 bg-[#F8F7F5] border border-[#E7E4DF] space-y-2">
+                  <span className="font-code text-[10px] uppercase tracking-widest text-[#8C8680] block">
                     GARMENT CARE
                   </span>
-                  <ul className="space-y-1 text-[#BFC3C9] list-disc list-inside">
+                  <ul className="space-y-1 text-[#57534E] list-disc list-inside">
                     {product.careInstructions.map((line) => (
                       <li key={line}>{line}</li>
                     ))}
@@ -441,9 +418,9 @@ export function ProductDetailClient({
                 </div>
               )}
 
-              <div className="space-y-2.5 pt-2 text-[#BFC3C9]">
+              <div className="space-y-2.5 pt-2 text-[#57534E]">
                 <div className="flex items-start gap-2.5">
-                  <Truck className="w-4 h-4 shrink-0 mt-0.5 text-[#F5F5F5]" />
+                  <Truck className="w-4 h-4 shrink-0 mt-0.5 text-[#C8102E]" />
                   <span>
                     {settings.deliveryEstimate || "Islandwide delivery across Sri Lanka."}
                     {settings.shippingFee > 0 &&
@@ -451,10 +428,10 @@ export function ProductDetailClient({
                   </span>
                 </div>
                 <div className="flex items-start gap-2.5">
-                  <RefreshCw className="w-4 h-4 shrink-0 mt-0.5 text-[#F5F5F5]" />
+                  <RefreshCw className="w-4 h-4 shrink-0 mt-0.5 text-[#C8102E]" />
                   <span>
                     Size exchanges &amp; returns available per our{" "}
-                    <Link href="/policies/returns" className="underline text-[#F5F5F5]">
+                    <Link href="/policies/returns" className="underline text-[#111111]">
                       Returns Policy
                     </Link>
                     .
@@ -463,19 +440,18 @@ export function ProductDetailClient({
               </div>
             </div>
 
-            {/* Chapter Story */}
             {chapter && (
-              <div className="p-5 bg-[#121215] border border-[#363636] space-y-2">
-                <div className="flex items-center gap-2 font-code text-[10px] uppercase tracking-[0.22em] text-[#BFC3C9]">
+              <div className="p-5 bg-[#F8F7F5] border border-[#E7E4DF] space-y-2">
+                <div className="flex items-center gap-2 font-code text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8102E]">
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>
                     CHAPTER {chapter.number} — {chapter.name}
                   </span>
                 </div>
-                <p className="text-xs text-[#BFC3C9]/90 leading-relaxed">{chapter.story}</p>
+                <p className="text-xs text-[#57534E] leading-relaxed">{chapter.story}</p>
                 <Link
                   href={`/chapters/${chapter.slug}`}
-                  className="inline-block pt-1 font-code text-[10px] uppercase tracking-[0.2em] text-[#F5F5F5] underline underline-offset-4"
+                  className="inline-block pt-1 font-code text-[10px] uppercase tracking-[0.2em] text-[#111111] hover:text-[#C8102E] underline underline-offset-4"
                 >
                   EXPLORE FULL CHAPTER →
                 </Link>
@@ -486,16 +462,16 @@ export function ProductDetailClient({
 
         {/* Related Products */}
         {relatedProducts.length > 0 && (
-          <section className="mt-24 pt-16 border-t border-[#363636]/70 space-y-10">
+          <section className="mt-20 pt-14 border-t border-[#E7E4DF] space-y-10">
             <div>
-              <span className="font-code text-[11px] uppercase tracking-[0.26em] text-[#BFC3C9]/80">
+              <span className="font-code text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C8102E]">
                 COMPLETE THE SILHOUETTE
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.04em] mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.01em] mt-1">
                 RELATED PIECES
               </h2>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
               {relatedProducts.map((p, idx) => (
                 <ProductCard key={p.id} product={p} index={idx} />
               ))}
@@ -507,21 +483,21 @@ export function ProductDetailClient({
       {/* Lightbox Zoom Modal */}
       {zoomOpen && (
         <div
-          className="fixed inset-0 z-[80] bg-black/95 flex items-center justify-center p-4"
+          className="fixed inset-0 z-[80] bg-white/95 backdrop-blur-md flex items-center justify-center p-4"
           onClick={() => setZoomOpen(false)}
         >
           <button
             type="button"
             onClick={() => setZoomOpen(false)}
             aria-label="Close Zoom"
-            className="absolute top-6 right-6 p-2.5 bg-[#121215] border border-[#363636] text-[#F5F5F5] cursor-pointer"
+            className="absolute top-6 right-6 p-2.5 bg-white border border-[#E7E4DF] text-[#111111] hover:border-[#C8102E] cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
           <img
             src={images[activeIdx]?.url}
             alt={product.name}
-            className="max-h-[90vh] max-w-[92vw] object-contain"
+            className="max-h-[90vh] max-w-[92vw] object-contain shadow-xl"
             onClick={(e) => e.stopPropagation()}
           />
         </div>
@@ -530,24 +506,26 @@ export function ProductDetailClient({
       {/* Size Guide Modal */}
       {sizeGuideOpen && (
         <div
-          className="fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-[80] bg-[#111111]/50 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSizeGuideOpen(false)}
         >
           <div
-            className="w-full max-w-xl bg-[#121215] border border-[#363636] p-6 sm:p-8 space-y-6"
+            className="w-full max-w-xl bg-white border border-[#E7E4DF] p-6 sm:p-8 space-y-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[#363636] pb-4">
+            <div className="flex items-center justify-between border-b border-[#E7E4DF] pb-4">
               <div>
-                <span className="font-code text-[10px] uppercase tracking-[0.24em] text-[#BFC3C9]">
+                <span className="font-code text-[10px] font-semibold uppercase tracking-[0.24em] text-[#C8102E]">
                   NOVERTH FIT REFERENCE
                 </span>
-                <h2 className="font-display text-2xl font-bold uppercase">SIZE GUIDE (INCHES)</h2>
+                <h2 className="font-display text-2xl font-bold uppercase text-[#111111]">
+                  SIZE GUIDE (INCHES)
+                </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setSizeGuideOpen(false)}
-                className="p-1.5 text-[#BFC3C9] hover:text-[#F5F5F5] cursor-pointer"
+                className="p-1.5 text-[#57534E] hover:text-[#111111] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -556,49 +534,33 @@ export function ProductDetailClient({
             <div className="overflow-x-auto">
               <table className="w-full text-left font-code text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#363636] text-[#BFC3C9]">
+                  <tr className="border-b border-[#E7E4DF] text-[#8C8680]">
                     <th className="py-2.5 pr-4">SIZE</th>
-                    <th className="py-2.5 pr-4">CHEST (WIDTH)</th>
+                    <th className="py-2.5 pr-4">CHEST</th>
                     <th className="py-2.5 pr-4">LENGTH</th>
                     <th className="py-2.5">FIT NOTE</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#363636]/50 text-[#F5F5F5]">
-                  <tr>
-                    <td className="py-2.5 pr-4 font-semibold">S</td>
-                    <td className="py-2.5 pr-4">20&quot; – 21&quot;</td>
-                    <td className="py-2.5 pr-4">27.5&quot;</td>
-                    <td className="py-2.5 text-[#BFC3C9]">Standard / Relaxed</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 pr-4 font-semibold">M</td>
-                    <td className="py-2.5 pr-4">21.5&quot; – 22.5&quot;</td>
-                    <td className="py-2.5 pr-4">28.5&quot;</td>
-                    <td className="py-2.5 text-[#BFC3C9]">True to Streetwear Fit</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 pr-4 font-semibold">L</td>
-                    <td className="py-2.5 pr-4">23&quot; – 24&quot;</td>
-                    <td className="py-2.5 pr-4">29.5&quot;</td>
-                    <td className="py-2.5 text-[#BFC3C9]">Relaxed Drape</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 pr-4 font-semibold">XL</td>
-                    <td className="py-2.5 pr-4">24.5&quot; – 25.5&quot;</td>
-                    <td className="py-2.5 pr-4">30.5&quot;</td>
-                    <td className="py-2.5 text-[#BFC3C9]">Boxy Streetwear</td>
-                  </tr>
-                  <tr>
-                    <td className="py-2.5 pr-4 font-semibold">2XL</td>
-                    <td className="py-2.5 pr-4">26&quot; – 27&quot;</td>
-                    <td className="py-2.5 pr-4">31.5&quot;</td>
-                    <td className="py-2.5 text-[#BFC3C9]">Generous Oversized</td>
-                  </tr>
+                <tbody className="divide-y divide-[#F4F2EF] text-[#111111]">
+                  {[
+                    ["S", '20" – 21"', '27.5"', "Standard / Relaxed"],
+                    ["M", '21.5" – 22.5"', '28.5"', "True to Streetwear Fit"],
+                    ["L", '23" – 24"', '29.5"', "Relaxed Drape"],
+                    ["XL", '24.5" – 25.5"', '30.5"', "Boxy Streetwear"],
+                    ["2XL", '26" – 27"', '31.5"', "Generous Oversized"],
+                  ].map(([s, c, l, n]) => (
+                    <tr key={s}>
+                      <td className="py-2.5 pr-4 font-bold text-[#C8102E]">{s}</td>
+                      <td className="py-2.5 pr-4">{c}</td>
+                      <td className="py-2.5 pr-4">{l}</td>
+                      <td className="py-2.5 text-[#57534E]">{n}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
 
-            <p className="text-[11px] font-code text-[#BFC3C9]/70">
+            <p className="text-[11px] font-code text-[#8C8680]">
               Note: Reference garment measurements (±0.5&quot; tolerance). Final production specs may
               vary slightly by silhouette.
             </p>

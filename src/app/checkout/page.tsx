@@ -24,10 +24,10 @@ export default function CheckoutPage() {
   const [settings, setSettings] = useState<StoreSettings | null>(null);
   const [copied, setCopied] = useState(false);
 
-  // Unique idempotency key per checkout session to prevent duplicate orders
-  const [idempotencyKey] = useState(() => `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+  const [idempotencyKey] = useState(
+    () => `idem-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+  );
 
-  // Form state
   const [customerName, setCustomerName] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
@@ -38,7 +38,6 @@ export default function CheckoutPage() {
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("BANK_TRANSFER");
   const [bankReference, setBankReference] = useState("");
 
-  // Discount state
   const [discountInput, setDiscountInput] = useState("");
   const [appliedDiscount, setAppliedDiscount] = useState<{
     code: string;
@@ -48,7 +47,6 @@ export default function CheckoutPage() {
   const [discountError, setDiscountError] = useState("");
   const [checkingDiscount, setCheckingDiscount] = useState(false);
 
-  // Slip upload state
   const [slipUrl, setSlipUrl] = useState("");
   const [slipPreview, setSlipPreview] = useState("");
   const [uploadingSlip, setUploadingSlip] = useState(false);
@@ -69,7 +67,6 @@ export default function CheckoutPage() {
       })
       .catch(() => {});
 
-    // Pre-fill from logged-in customer profile if available
     fetch("/api/auth/me")
       .then((res) => res.json())
       .then((data) => {
@@ -216,14 +213,14 @@ export default function CheckoutPage() {
 
   if (createdOrder) {
     return (
-      <div className="bg-[#0D0D0D] text-[#F5F5F5] py-20 px-4">
-        <div className="max-w-2xl mx-auto bg-[#121215] border border-[#363636] p-8 sm:p-10 space-y-6">
+      <div className="bg-white text-[#111111] py-20 px-4">
+        <div className="max-w-2xl mx-auto bg-[#F8F7F5] border border-[#E7E4DF] p-8 sm:p-10 space-y-6">
           <div className="flex items-center gap-4">
-            <div className="p-3 bg-[#14243D] border border-[#BFC3C9]/30 text-[#F5F5F5]">
+            <div className="p-3 bg-[#FDF2F4] border border-[#F5C6CE] text-[#C8102E]">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
-              <span className="font-code text-[11px] uppercase tracking-[0.22em] text-[#BFC3C9]">
+              <span className="font-code text-[11px] font-semibold uppercase tracking-[0.22em] text-[#C8102E]">
                 ORDER CONFIRMED FOR REVIEW
               </span>
               <h1 className="font-display text-3xl font-bold uppercase mt-0.5">
@@ -232,44 +229,44 @@ export default function CheckoutPage() {
             </div>
           </div>
 
-          <div className="p-5 bg-[#0D0D0D] border border-[#363636] font-code text-xs space-y-2.5">
+          <div className="p-5 bg-white border border-[#E7E4DF] font-code text-xs space-y-2.5">
             <div className="flex justify-between">
-              <span className="text-[#BFC3C9]">ORDER ID</span>
-              <span className="text-[#F5F5F5] font-semibold">{createdOrder.id}</span>
+              <span className="text-[#57534E]">ORDER ID</span>
+              <span className="text-[#111111] font-bold">{createdOrder.id}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#BFC3C9]">PAYMENT METHOD</span>
-              <span className="text-[#F5F5F5]">{createdOrder.paymentMethod.replace("_", " ")}</span>
+              <span className="text-[#57534E]">PAYMENT METHOD</span>
+              <span className="text-[#111111]">{createdOrder.paymentMethod.replace("_", " ")}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#BFC3C9]">TOTAL AMOUNT</span>
-              <span className="text-[#F5F5F5] font-semibold">
+              <span className="text-[#57534E]">TOTAL AMOUNT</span>
+              <span className="text-[#111111] font-bold">
                 LKR {createdOrder.totalAmount.toLocaleString()}.00
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-[#BFC3C9]">STATUS</span>
-              <span className="text-amber-400 font-semibold">{createdOrder.orderStatus}</span>
+              <span className="text-[#57534E]">STATUS</span>
+              <span className="text-[#C8102E] font-bold">{createdOrder.orderStatus}</span>
             </div>
           </div>
 
-          <p className="text-sm text-[#BFC3C9] leading-relaxed">
-            Thank you, <span className="text-[#F5F5F5] font-medium">{createdOrder.customerName}</span>.
-            Save your Order ID (<span className="font-code text-[#F5F5F5]">{createdOrder.id}</span>)
+          <p className="text-sm text-[#57534E] leading-relaxed">
+            Thank you, <span className="text-[#111111] font-semibold">{createdOrder.customerName}</span>.
+            Save your Order ID (<span className="font-code text-[#111111] font-semibold">{createdOrder.id}</span>)
             to track verification, packing, and courier dispatch status anytime.
           </p>
 
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
               href={`/track-order?id=${createdOrder.id}`}
-              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#F5F5F5] text-[#0D0D0D] hover:bg-[#BFC3C9] font-subheading text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#C8102E] text-white hover:bg-[#9E0B22] font-subheading text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
             >
               <span>TRACK ORDER</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/shop"
-              className="px-6 py-3.5 border border-[#363636] hover:border-[#F5F5F5] font-subheading text-xs uppercase tracking-[0.2em]"
+              className="px-6 py-3.5 border border-[#111111] hover:bg-[#111111] hover:text-white font-subheading text-xs uppercase tracking-[0.2em] transition-colors"
             >
               CONTINUE SHOPPING
             </Link>
@@ -281,14 +278,14 @@ export default function CheckoutPage() {
 
   if (items.length === 0) {
     return (
-      <div className="bg-[#0D0D0D] text-[#F5F5F5] py-24 px-4 text-center space-y-5">
+      <div className="bg-white text-[#111111] py-24 px-4 text-center space-y-5">
         <h1 className="font-display text-4xl font-bold uppercase">YOUR BAG IS EMPTY</h1>
-        <p className="text-sm text-[#BFC3C9]">
+        <p className="text-sm text-[#57534E]">
           Add NOVERTH pieces to your shopping bag before proceeding to checkout.
         </p>
         <Link
           href="/shop"
-          className="inline-block px-7 py-3.5 bg-[#F5F5F5] text-[#0D0D0D] hover:bg-[#BFC3C9] font-subheading text-xs font-semibold uppercase tracking-[0.22em]"
+          className="inline-block px-7 py-3.5 bg-[#C8102E] text-white hover:bg-[#9E0B22] font-subheading text-xs font-semibold uppercase tracking-[0.22em] transition-colors"
         >
           EXPLORE THE COLLECTION
         </Link>
@@ -297,11 +294,11 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="bg-[#0D0D0D] text-[#F5F5F5] py-12 px-4 sm:px-6 lg:px-8">
+    <div className="bg-white text-[#111111] py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-[1320px] mx-auto">
-        <div className="mb-10 border-b border-[#363636]/70 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-10 border-b border-[#E7E4DF] pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="font-code text-xs uppercase tracking-[0.26em] text-[#BFC3C9]">
+            <span className="font-code text-xs font-semibold uppercase tracking-[0.26em] text-[#C8102E]">
               SRI LANKA CHECKOUT // LKR
             </span>
             <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase mt-1">
@@ -310,7 +307,7 @@ export default function CheckoutPage() {
           </div>
           <Link
             href="/account"
-            className="font-code text-xs uppercase tracking-wider text-[#BFC3C9] hover:text-[#F5F5F5] underline underline-offset-4"
+            className="font-code text-xs uppercase tracking-wider text-[#57534E] hover:text-[#C8102E] underline underline-offset-4"
           >
             Have an account? Sign in for faster checkout
           </Link>
@@ -319,16 +316,15 @@ export default function CheckoutPage() {
         <form onSubmit={handleSubmitOrder} className="grid lg:grid-cols-12 gap-10">
           {/* Left Column */}
           <div className="lg:col-span-7 space-y-8">
-            {/* Step 1: Sri Lankan Delivery Details */}
-            <div className="p-6 sm:p-8 bg-[#121215] border border-[#363636] space-y-5">
-              <h2 className="font-code text-xs font-semibold uppercase tracking-[0.22em] text-[#F5F5F5] flex items-center gap-2.5">
-                <span className="px-2 py-0.5 bg-[#F5F5F5] text-[#0D0D0D]">01</span>
+            <div className="p-6 sm:p-8 bg-[#F8F7F5] border border-[#E7E4DF] space-y-5">
+              <h2 className="font-code text-xs font-bold uppercase tracking-[0.22em] text-[#111111] flex items-center gap-2.5">
+                <span className="px-2 py-0.5 bg-[#C8102E] text-white">01</span>
                 <span>DELIVERY DETAILS (SRI LANKA)</span>
               </h2>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-code text-[11px] uppercase text-[#BFC3C9] mb-1.5">
+                  <label className="block font-code text-[11px] uppercase text-[#57534E] mb-1.5">
                     Full Name *
                   </label>
                   <input
@@ -337,11 +333,11 @@ export default function CheckoutPage() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Full Name"
-                    className="w-full bg-[#0D0D0D] border border-[#363636] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                    className="w-full bg-white border border-[#E7E4DF] px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#C8102E]"
                   />
                 </div>
                 <div>
-                  <label className="block font-code text-[11px] uppercase text-[#BFC3C9] mb-1.5">
+                  <label className="block font-code text-[11px] uppercase text-[#57534E] mb-1.5">
                     Mobile Number (Sri Lanka) *
                   </label>
                   <input
@@ -350,14 +346,14 @@ export default function CheckoutPage() {
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
                     placeholder="077 123 4567"
-                    className="w-full bg-[#0D0D0D] border border-[#363636] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                    className="w-full bg-white border border-[#E7E4DF] px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#C8102E]"
                   />
                 </div>
               </div>
 
               <div className="grid sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block font-code text-[11px] uppercase text-[#BFC3C9] mb-1.5">
+                  <label className="block font-code text-[11px] uppercase text-[#57534E] mb-1.5">
                     Email Address
                   </label>
                   <input
@@ -365,18 +361,18 @@ export default function CheckoutPage() {
                     value={customerEmail}
                     onChange={(e) => setCustomerEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full bg-[#0D0D0D] border border-[#363636] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                    className="w-full bg-white border border-[#E7E4DF] px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#C8102E]"
                   />
                 </div>
                 <div>
-                  <label className="block font-code text-[11px] uppercase text-[#BFC3C9] mb-1.5">
+                  <label className="block font-code text-[11px] uppercase text-[#57534E] mb-1.5">
                     District *
                   </label>
                   <select
                     required
                     value={district}
                     onChange={(e) => setDistrict(e.target.value)}
-                    className="w-full bg-[#0D0D0D] border border-[#363636] px-3 py-2.5 text-sm text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                    className="w-full bg-white border border-[#E7E4DF] px-3 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#C8102E]"
                   >
                     {SRI_LANKA_DISTRICTS.map((d) => (
                       <option key={d} value={d}>
@@ -386,7 +382,7 @@ export default function CheckoutPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block font-code text-[11px] uppercase text-[#BFC3C9] mb-1.5">
+                  <label className="block font-code text-[11px] uppercase text-[#57534E] mb-1.5">
                     City / Town *
                   </label>
                   <input
@@ -395,13 +391,13 @@ export default function CheckoutPage() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                     placeholder="e.g. Nugegoda"
-                    className="w-full bg-[#0D0D0D] border border-[#363636] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                    className="w-full bg-white border border-[#E7E4DF] px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#C8102E]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-code text-[11px] uppercase text-[#BFC3C9] mb-1.5">
+                <label className="block font-code text-[11px] uppercase text-[#57534E] mb-1.5">
                   Full Delivery Address *
                 </label>
                 <textarea
@@ -410,12 +406,12 @@ export default function CheckoutPage() {
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
                   placeholder="House / Apt No., Street Name, Landmark"
-                  className="w-full bg-[#0D0D0D] border border-[#363636] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                  className="w-full bg-white border border-[#E7E4DF] px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#C8102E]"
                 />
               </div>
 
               <div>
-                <label className="block font-code text-[11px] uppercase text-[#BFC3C9] mb-1.5">
+                <label className="block font-code text-[11px] uppercase text-[#57534E] mb-1.5">
                   Delivery Notes (Optional)
                 </label>
                 <input
@@ -423,15 +419,15 @@ export default function CheckoutPage() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Special instructions for courier"
-                  className="w-full bg-[#0D0D0D] border border-[#363636] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                  className="w-full bg-white border border-[#E7E4DF] px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#C8102E]"
                 />
               </div>
             </div>
 
-            {/* Step 2: Payment Method */}
-            <div className="p-6 sm:p-8 bg-[#121215] border border-[#363636] space-y-5">
-              <h2 className="font-code text-xs font-semibold uppercase tracking-[0.22em] text-[#F5F5F5] flex items-center gap-2.5">
-                <span className="px-2 py-0.5 bg-[#F5F5F5] text-[#0D0D0D]">02</span>
+            {/* Payment Method */}
+            <div className="p-6 sm:p-8 bg-[#F8F7F5] border border-[#E7E4DF] space-y-5">
+              <h2 className="font-code text-xs font-bold uppercase tracking-[0.22em] text-[#111111] flex items-center gap-2.5">
+                <span className="px-2 py-0.5 bg-[#C8102E] text-white">02</span>
                 <span>PAYMENT METHOD</span>
               </h2>
 
@@ -442,13 +438,15 @@ export default function CheckoutPage() {
                     onClick={() => setPaymentMethod("BANK_TRANSFER")}
                     className={`p-4 border text-left space-y-1.5 transition-colors cursor-pointer ${
                       paymentMethod === "BANK_TRANSFER"
-                        ? "bg-[#14243D]/40 border-[#F5F5F5]"
-                        : "bg-[#0D0D0D] border-[#363636] hover:border-[#BFC3C9]"
+                        ? "bg-[#FDF2F4] border-[#C8102E]"
+                        : "bg-white border-[#E7E4DF] hover:border-[#111111]"
                     }`}
                   >
-                    <Building2 className="w-4 h-4 text-[#F5F5F5]" />
-                    <p className="font-code text-xs font-semibold uppercase">Bank Transfer</p>
-                    <p className="text-[11px] text-[#BFC3C9]/80">Upload transfer slip</p>
+                    <Building2 className="w-4 h-4 text-[#C8102E]" />
+                    <p className="font-code text-xs font-semibold uppercase text-[#111111]">
+                      Bank Transfer
+                    </p>
+                    <p className="text-[11px] text-[#57534E]">Upload transfer slip</p>
                   </button>
                 )}
 
@@ -458,13 +456,15 @@ export default function CheckoutPage() {
                     onClick={() => setPaymentMethod("COD")}
                     className={`p-4 border text-left space-y-1.5 transition-colors cursor-pointer ${
                       paymentMethod === "COD"
-                        ? "bg-[#14243D]/40 border-[#F5F5F5]"
-                        : "bg-[#0D0D0D] border-[#363636] hover:border-[#BFC3C9]"
+                        ? "bg-[#FDF2F4] border-[#C8102E]"
+                        : "bg-white border-[#E7E4DF] hover:border-[#111111]"
                     }`}
                   >
-                    <Banknote className="w-4 h-4 text-[#F5F5F5]" />
-                    <p className="font-code text-xs font-semibold uppercase">Cash on Delivery</p>
-                    <p className="text-[11px] text-[#BFC3C9]/80">Pay upon delivery</p>
+                    <Banknote className="w-4 h-4 text-[#C8102E]" />
+                    <p className="font-code text-xs font-semibold uppercase text-[#111111]">
+                      Cash on Delivery
+                    </p>
+                    <p className="text-[11px] text-[#57534E]">Pay upon delivery</p>
                   </button>
                 )}
 
@@ -474,50 +474,53 @@ export default function CheckoutPage() {
                     onClick={() => setPaymentMethod("ONLINE_GATEWAY")}
                     className={`p-4 border text-left space-y-1.5 transition-colors cursor-pointer ${
                       paymentMethod === "ONLINE_GATEWAY"
-                        ? "bg-[#14243D]/40 border-[#F5F5F5]"
-                        : "bg-[#0D0D0D] border-[#363636] hover:border-[#BFC3C9]"
+                        ? "bg-[#FDF2F4] border-[#C8102E]"
+                        : "bg-white border-[#E7E4DF] hover:border-[#111111]"
                     }`}
                   >
-                    <CreditCard className="w-4 h-4 text-[#F5F5F5]" />
-                    <p className="font-code text-xs font-semibold uppercase">Online Gateway</p>
-                    <p className="text-[11px] text-[#BFC3C9]/80">Card / digital checkout</p>
+                    <CreditCard className="w-4 h-4 text-[#C8102E]" />
+                    <p className="font-code text-xs font-semibold uppercase text-[#111111]">
+                      Online Gateway
+                    </p>
+                    <p className="text-[11px] text-[#57534E]">Card / digital checkout</p>
                   </button>
                 )}
               </div>
 
               {paymentMethod === "BANK_TRANSFER" && settings && (
                 <div className="space-y-5 pt-2">
-                  <div className="p-4 bg-[#0D0D0D] border border-[#363636] space-y-2.5 font-code text-xs">
-                    <div className="flex items-center gap-2 text-[#F5F5F5] pb-2 border-b border-[#363636]/70">
-                      <Building2 className="w-4 h-4" />
-                      <span className="font-semibold uppercase">{settings.bankName}</span>
+                  <div className="p-4 bg-white border border-[#E7E4DF] space-y-2.5 font-code text-xs">
+                    <div className="flex items-center gap-2 text-[#111111] pb-2 border-b border-[#E7E4DF]">
+                      <Building2 className="w-4 h-4 text-[#C8102E]" />
+                      <span className="font-bold uppercase">{settings.bankName}</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#BFC3C9]">ACCOUNT NAME</span>
-                      <span className="text-[#F5F5F5] font-semibold">{settings.accountName}</span>
+                      <span className="text-[#57534E]">ACCOUNT NAME</span>
+                      <span className="text-[#111111] font-semibold">{settings.accountName}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-[#BFC3C9]">ACCOUNT NUMBER</span>
+                      <span className="text-[#57534E]">ACCOUNT NUMBER</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-[#F5F5F5] font-semibold">{settings.accountNumber}</span>
+                        <span className="text-[#111111] font-semibold">
+                          {settings.accountNumber}
+                        </span>
                         <button
                           type="button"
                           onClick={handleCopyAccount}
-                          className="px-2 py-1 border border-[#363636] hover:border-[#F5F5F5] text-[10px] inline-flex items-center gap-1 cursor-pointer"
+                          className="px-2 py-1 border border-[#E7E4DF] hover:border-[#C8102E] text-[10px] inline-flex items-center gap-1 cursor-pointer"
                         >
-                          {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
+                          {copied ? <Check className="w-3 h-3 text-[#C8102E]" /> : <Copy className="w-3 h-3" />}
                           <span>{copied ? "COPIED" : "COPY"}</span>
                         </button>
                       </div>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-[#BFC3C9]">BRANCH</span>
-                      <span className="text-[#F5F5F5]">{settings.branchName}</span>
+                      <span className="text-[#57534E]">BRANCH</span>
+                      <span className="text-[#111111]">{settings.branchName}</span>
                     </div>
                   </div>
 
-                  {/* Slip Upload */}
-                  <label className="block border border-dashed border-[#363636] hover:border-[#F5F5F5] transition-colors p-6 text-center cursor-pointer bg-[#0D0D0D]">
+                  <label className="block border border-dashed border-[#D4CFC8] hover:border-[#C8102E] transition-colors p-6 text-center cursor-pointer bg-white">
                     <input
                       type="file"
                       accept="image/*,.pdf"
@@ -525,8 +528,8 @@ export default function CheckoutPage() {
                       className="hidden"
                     />
                     {uploadingSlip ? (
-                      <div className="flex flex-col items-center gap-2 text-[#BFC3C9]">
-                        <Loader2 className="w-7 h-7 animate-spin" />
+                      <div className="flex flex-col items-center gap-2 text-[#57534E]">
+                        <Loader2 className="w-7 h-7 animate-spin text-[#C8102E]" />
                         <span className="text-xs font-code">Uploading receipt slip...</span>
                       </div>
                     ) : slipUrl ? (
@@ -535,23 +538,23 @@ export default function CheckoutPage() {
                           <img
                             src={slipPreview}
                             alt="Uploaded slip preview"
-                            className="max-h-48 object-contain border border-[#363636]"
+                            className="max-h-48 object-contain border border-[#E7E4DF]"
                           />
                         ) : (
-                          <FileImage className="w-8 h-8 text-[#F5F5F5]" />
+                          <FileImage className="w-8 h-8 text-[#C8102E]" />
                         )}
-                        <span className="inline-flex items-center gap-1.5 text-xs font-code text-emerald-400">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-code text-emerald-700 font-semibold">
                           <CheckCircle2 className="w-4 h-4" />
                           <span>Payment slip attached. Click to replace.</span>
                         </span>
                       </div>
                     ) : (
-                      <div className="flex flex-col items-center gap-2 text-[#BFC3C9]">
-                        <Upload className="w-7 h-7 text-[#F5F5F5]" />
-                        <span className="text-xs font-code uppercase tracking-wider text-[#F5F5F5]">
+                      <div className="flex flex-col items-center gap-2 text-[#57534E]">
+                        <Upload className="w-7 h-7 text-[#C8102E]" />
+                        <span className="text-xs font-code font-semibold uppercase tracking-wider text-[#111111]">
                           UPLOAD BANK TRANSFER RECEIPT / SLIP *
                         </span>
-                        <span className="text-[11px] font-code text-[#BFC3C9]/70">
+                        <span className="text-[11px] font-code text-[#8C8680]">
                           JPG, PNG, WEBP, or PDF (Max 6MB)
                         </span>
                       </div>
@@ -559,7 +562,7 @@ export default function CheckoutPage() {
                   </label>
 
                   <div>
-                    <label className="block font-code text-[11px] uppercase text-[#BFC3C9] mb-1.5">
+                    <label className="block font-code text-[11px] uppercase text-[#57534E] mb-1.5">
                       Bank Reference / Remarks (Optional)
                     </label>
                     <input
@@ -567,7 +570,7 @@ export default function CheckoutPage() {
                       value={bankReference}
                       onChange={(e) => setBankReference(e.target.value)}
                       placeholder="Transaction reference or sender name"
-                      className="w-full bg-[#0D0D0D] border border-[#363636] px-3.5 py-2.5 text-sm text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                      className="w-full bg-white border border-[#E7E4DF] px-3.5 py-2.5 text-sm text-[#111111] focus:outline-none focus:border-[#C8102E]"
                     />
                   </div>
                 </div>
@@ -577,8 +580,8 @@ export default function CheckoutPage() {
 
           {/* Right Column: Order Summary */}
           <div className="lg:col-span-5">
-            <div className="sticky top-28 p-6 sm:p-8 bg-[#121215] border border-[#363636] space-y-6">
-              <h2 className="font-display text-2xl font-bold uppercase border-b border-[#363636]/70 pb-3">
+            <div className="sticky top-28 p-6 sm:p-8 bg-[#F8F7F5] border border-[#E7E4DF] space-y-6">
+              <h2 className="font-display text-2xl font-bold uppercase border-b border-[#E7E4DF] pb-3">
                 ORDER SUMMARY
               </h2>
 
@@ -591,15 +594,15 @@ export default function CheckoutPage() {
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-14 h-16 object-cover border border-[#363636]"
+                      className="w-14 h-16 object-cover border border-[#E7E4DF] bg-white"
                     />
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold uppercase text-[#F5F5F5] truncate">{item.name}</p>
-                      <p className="font-code text-[#BFC3C9]/80">
+                      <p className="font-semibold uppercase text-[#111111] truncate">{item.name}</p>
+                      <p className="font-code text-[#57534E]">
                         {item.size} / {item.color} × {item.quantity}
                       </p>
                     </div>
-                    <span className="font-code font-semibold text-[#F5F5F5]">
+                    <span className="font-code font-semibold text-[#111111]">
                       LKR {(item.price * item.quantity).toLocaleString()}
                     </span>
                   </div>
@@ -607,66 +610,66 @@ export default function CheckoutPage() {
               </div>
 
               {/* Discount Code */}
-              <div className="pt-4 border-t border-[#363636]/70 space-y-2">
-                <label className="block font-code text-[10px] uppercase tracking-widest text-[#BFC3C9]">
+              <div className="pt-4 border-t border-[#E7E4DF] space-y-2">
+                <label className="block font-code text-[10px] uppercase tracking-widest text-[#57534E]">
                   DISCOUNT CODE
                 </label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
-                    <Tag className="w-3.5 h-3.5 text-[#BFC3C9]/60 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <Tag className="w-3.5 h-3.5 text-[#8C8680] absolute left-3 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={discountInput}
                       onChange={(e) => setDiscountInput(e.target.value.toUpperCase())}
                       placeholder="ENTER CODE"
-                      className="w-full bg-[#0D0D0D] border border-[#363636] pl-9 pr-3 py-2.5 font-code text-xs uppercase text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                      className="w-full bg-white border border-[#E7E4DF] pl-9 pr-3 py-2.5 font-code text-xs uppercase text-[#111111] focus:outline-none focus:border-[#C8102E]"
                     />
                   </div>
                   <button
                     type="button"
                     disabled={checkingDiscount}
                     onClick={handleApplyDiscount}
-                    className="px-4 py-2.5 border border-[#363636] hover:border-[#F5F5F5] font-code text-xs uppercase tracking-wider cursor-pointer"
+                    className="px-4 py-2.5 border border-[#111111] hover:bg-[#111111] hover:text-white font-code text-xs uppercase tracking-wider cursor-pointer transition-colors"
                   >
                     {checkingDiscount ? "..." : "APPLY"}
                   </button>
                 </div>
                 {appliedDiscount && (
-                  <p className="font-code text-[11px] text-emerald-400">
+                  <p className="font-code text-[11px] text-emerald-700 font-semibold">
                     {appliedDiscount.message}
                   </p>
                 )}
                 {discountError && (
-                  <p className="font-code text-[11px] text-rose-400">{discountError}</p>
+                  <p className="font-code text-[11px] text-[#C8102E]">{discountError}</p>
                 )}
               </div>
 
               {/* Totals */}
-              <div className="border-t border-[#363636]/70 pt-4 space-y-2 font-code text-xs">
-                <div className="flex justify-between text-[#BFC3C9]">
+              <div className="border-t border-[#E7E4DF] pt-4 space-y-2 font-code text-xs">
+                <div className="flex justify-between text-[#57534E]">
                   <span>SUBTOTAL</span>
                   <span>LKR {subtotal.toLocaleString()}.00</span>
                 </div>
                 {discountAmount > 0 && (
-                  <div className="flex justify-between text-emerald-400">
+                  <div className="flex justify-between text-emerald-700 font-semibold">
                     <span>DISCOUNT ({appliedDiscount?.code})</span>
                     <span>-LKR {discountAmount.toLocaleString()}.00</span>
                   </div>
                 )}
-                <div className="flex justify-between text-[#BFC3C9]">
+                <div className="flex justify-between text-[#57534E]">
                   <span>DELIVERY FEE</span>
                   <span>
                     {shippingFee === 0 ? "LKR 0.00" : `LKR ${shippingFee.toLocaleString()}.00`}
                   </span>
                 </div>
-                <div className="flex justify-between text-base font-semibold text-[#F5F5F5] pt-3 border-t border-[#363636]/70">
+                <div className="flex justify-between text-base font-bold text-[#111111] pt-3 border-t border-[#E7E4DF]">
                   <span>TOTAL</span>
                   <span>LKR {totalAmount.toLocaleString()}.00</span>
                 </div>
               </div>
 
               {error && (
-                <div className="p-3 bg-rose-500/10 border border-rose-500/40 font-code text-xs text-rose-300">
+                <div className="p-3 bg-[#FDF2F4] border border-[#F5C6CE] font-code text-xs text-[#C8102E]">
                   {error}
                 </div>
               )}
@@ -674,7 +677,7 @@ export default function CheckoutPage() {
               <button
                 type="submit"
                 disabled={submitting || uploadingSlip}
-                className="w-full py-4 bg-[#F5F5F5] hover:bg-[#BFC3C9] disabled:opacity-50 text-[#0D0D0D] font-subheading text-xs font-semibold uppercase tracking-[0.22em] transition-colors cursor-pointer"
+                className="w-full py-4 bg-[#C8102E] hover:bg-[#9E0B22] disabled:opacity-50 text-white font-subheading text-xs font-semibold uppercase tracking-[0.22em] transition-colors cursor-pointer"
               >
                 {submitting ? "PLACING ORDER..." : "PLACE ORDER"}
               </button>

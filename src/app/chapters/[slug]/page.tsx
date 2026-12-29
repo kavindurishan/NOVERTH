@@ -53,75 +53,66 @@ export default async function ChapterDetailPage({
     currentIdx >= 0 && currentIdx < allChapters.length - 1 ? allChapters[currentIdx + 1] : null;
 
   return (
-    <div className="bg-[#0D0D0D] text-[#F5F5F5]">
-      {/* Cinematic Hero Banner */}
-      <section className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-b border-[#363636]/70 overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src={chapter.coverImage || "/images/editorial/hero-chapters.jpg"}
-            alt={`Chapter ${chapter.number} — ${chapter.name}`}
-            className="w-full h-full object-cover opacity-30 animate-ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0D0D0D]/80 via-[#0D0D0D]/80 to-[#0D0D0D]" />
-        </div>
-
+    <div className="bg-white text-[#111111]">
+      {/* Editorial Header */}
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-[#E7E4DF] bg-[#F8F7F5] overflow-hidden">
         <div className="relative z-10 max-w-[1280px] mx-auto space-y-8">
           <Link
             href="/chapters"
-            className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-[0.22em] text-[#BFC3C9] hover:text-[#F5F5F5]"
+            className="inline-flex items-center gap-2 font-code text-xs uppercase tracking-[0.22em] text-[#57534E] hover:text-[#C8102E] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>ALL SEVEN CHAPTERS</span>
           </Link>
 
           <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-8 space-y-5">
+            <div className="lg:col-span-8 space-y-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-code text-xs uppercase tracking-[0.26em] text-[#BFC3C9]">
+                <span className="font-code text-xs font-semibold uppercase tracking-[0.26em] text-[#C8102E]">
                   CHAPTER {chapter.number}
                 </span>
-                <span className="text-[#363636]">/</span>
+                <span className="text-[#D4CFC8]">/</span>
                 <span
-                  className={`px-3 py-0.5 font-code text-[10px] uppercase tracking-[0.2em] border ${
+                  className={`px-3 py-0.5 font-code text-[10px] uppercase tracking-[0.2em] ${
                     isReleased
-                      ? "bg-[#F5F5F5] text-[#0D0D0D] border-[#F5F5F5] font-semibold"
-                      : "bg-[#14243D]/70 text-[#F5F5F5] border-[#BFC3C9]/30"
+                      ? "bg-[#C8102E] text-white font-semibold"
+                      : "bg-white text-[#57534E] border border-[#E7E4DF]"
                   }`}
                 >
                   {isReleased ? chapter.releaseLabel || "AVAILABLE NOW" : "COMING SOON"}
                 </span>
               </div>
 
-              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-[0.02em] text-[#F5F5F5]">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-[-0.02em] text-[#111111]">
                 {chapter.name}
               </h1>
 
-              <p className="font-subheading text-base sm:text-lg uppercase tracking-[0.2em] text-[#BFC3C9]">
+              <p className="font-editorial italic text-xl sm:text-2xl text-[#57534E]">
                 {chapter.slogan}
               </p>
 
-              <p className="text-base text-[#F5F5F5]/85 leading-relaxed max-w-2xl pt-2">
+              <p className="text-base text-[#57534E] leading-relaxed max-w-2xl pt-1">
                 {chapter.story}
               </p>
             </div>
 
             <div className="lg:col-span-4 flex lg:justify-end">
-              <div className="p-8 bg-[#121215]/90 border border-[#363636] w-full max-w-xs space-y-5">
-                <ChapterSymbol symbolKey={chapter.symbolKey} className="w-16 h-16 text-[#F5F5F5]" />
-                <div className="space-y-2 border-t border-[#363636]/70 pt-4">
-                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#BFC3C9]/70">
+              <div className="p-7 bg-white border border-[#E7E4DF] w-full max-w-xs space-y-5">
+                <ChapterSymbol symbolKey={chapter.symbolKey} className="w-12 h-12 text-[#C8102E]" />
+                <div className="space-y-1.5 border-t border-[#E7E4DF] pt-4">
+                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#8C8680]">
                     MEANING
                   </p>
-                  <p className="text-sm text-[#F5F5F5] font-medium">{chapter.meaning}</p>
+                  <p className="text-sm text-[#111111] font-medium">{chapter.meaning}</p>
                 </div>
-                <div className="space-y-2 border-t border-[#363636]/70 pt-4">
-                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#BFC3C9]/70">
+                <div className="space-y-1.5 border-t border-[#E7E4DF] pt-4">
+                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#8C8680]">
                     SYMBOLISM
                   </p>
-                  <p className="text-xs text-[#BFC3C9]">{chapter.symbolConcept}</p>
+                  <p className="text-xs text-[#57534E]">{chapter.symbolConcept}</p>
                 </div>
-                <div className="space-y-2 border-t border-[#363636]/70 pt-4">
-                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#BFC3C9]/70">
+                <div className="space-y-1.5 border-t border-[#E7E4DF] pt-4">
+                  <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#8C8680]">
                     COLOR DIRECTION
                   </p>
                   <div className="flex items-center gap-2 pt-1">
@@ -129,12 +120,12 @@ export default async function ChapterDetailPage({
                       <span
                         key={swatch.name}
                         title={swatch.name}
-                        className="w-5 h-5 rounded-full border border-[#BFC3C9]/40"
+                        className="w-4 h-4 rounded-full border border-[#D4CFC8]"
                         style={{ backgroundColor: swatch.hex }}
                       />
                     ))}
                   </div>
-                  <p className="text-xs text-[#BFC3C9]">{chapter.colorDirection}</p>
+                  <p className="text-xs text-[#57534E]">{chapter.colorDirection}</p>
                 </div>
               </div>
             </div>
@@ -142,20 +133,20 @@ export default async function ChapterDetailPage({
         </div>
       </section>
 
-      {/* Sub-Designs Blueprint */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 border-b border-[#363636]/70 bg-[#121215]/40">
+      {/* Sub-Designs */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 border-b border-[#E7E4DF] bg-white">
         <div className="max-w-[1280px] mx-auto space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <span className="font-code text-[11px] uppercase tracking-[0.26em] text-[#BFC3C9]/75">
+              <span className="font-code text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C8102E]">
                 CHAPTER DESIGN ARCHITECTURE
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.04em] text-[#F5F5F5] mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[-0.01em] text-[#111111] mt-1">
                 SUB-DESIGNS ({chapter.subDesigns.length})
               </h2>
             </div>
             {chapter.releaseDate && (
-              <span className="font-code text-xs uppercase tracking-[0.2em] text-[#BFC3C9]">
+              <span className="font-code text-xs uppercase tracking-[0.2em] text-[#57534E]">
                 TARGET RELEASE: {new Date(chapter.releaseDate).toLocaleDateString()}
               </span>
             )}
@@ -167,27 +158,27 @@ export default async function ChapterDetailPage({
               return (
                 <div
                   key={sd.code}
-                  className="p-5 bg-[#0D0D0D] border border-[#363636]/80 space-y-3"
+                  className="p-5 bg-[#F8F7F5] border border-[#E7E4DF] space-y-2.5"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-code text-xs font-semibold tracking-[0.2em] text-[#F5F5F5]">
+                    <span className="font-code text-xs font-bold tracking-[0.2em] text-[#C8102E]">
                       {sd.code}
                     </span>
                     <span
-                      className={`font-code text-[9px] uppercase tracking-[0.18em] px-2 py-0.5 border ${
+                      className={`font-code text-[9px] uppercase tracking-[0.18em] px-2 py-0.5 ${
                         subAvailable
-                          ? "border-[#F5F5F5]/40 text-[#F5F5F5]"
-                          : "border-[#363636] text-[#BFC3C9]/60"
+                          ? "bg-[#C8102E] text-white"
+                          : "bg-white border border-[#E7E4DF] text-[#8C8680]"
                       }`}
                     >
                       {subAvailable ? "DROP 001" : "COMING SOON"}
                     </span>
                   </div>
-                  <p className="font-display text-lg font-bold uppercase tracking-[0.06em] text-[#F5F5F5]">
+                  <p className="font-display text-lg font-bold uppercase text-[#111111]">
                     {sd.name}
                   </p>
                   {sd.productType && (
-                    <p className="font-code text-[10px] uppercase tracking-[0.16em] text-[#BFC3C9]/70">
+                    <p className="font-code text-[10px] uppercase tracking-[0.16em] text-[#57534E]">
                       {sd.productType.replace("_", " ")}
                     </p>
                   )}
@@ -198,57 +189,57 @@ export default async function ChapterDetailPage({
         </div>
       </section>
 
-      {/* Product Grid or Coming Soon Notice */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-[#363636]/70">
+      {/* Product Grid or Coming Soon */}
+      <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E7E4DF]">
         <div className="max-w-[1280px] mx-auto space-y-12">
           {isReleased ? (
             <>
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <span className="font-code text-[11px] uppercase tracking-[0.26em] text-[#BFC3C9]/80">
+                  <span className="font-code text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C8102E]">
                     AVAILABLE COLLECTION
                   </span>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#F5F5F5] mt-1">
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[-0.01em] text-[#111111] mt-1">
                     CHAPTER {chapter.number} PIECES
                   </h2>
                 </div>
                 <Link
                   href="/shop"
-                  className="font-code text-xs uppercase tracking-[0.2em] text-[#BFC3C9] hover:text-[#F5F5F5]"
+                  className="font-code text-xs uppercase tracking-[0.2em] text-[#111111] hover:text-[#C8102E]"
                 >
                   VIEW ALL SHOP →
                 </Link>
               </div>
 
               {products.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
                   {products.map((product, idx) => (
                     <ProductCard key={product.id} product={product} index={idx} />
                   ))}
                 </div>
               ) : (
-                <div className="p-12 bg-[#121215] border border-[#363636] text-center space-y-3">
-                  <p className="font-code text-xs uppercase tracking-[0.22em] text-[#F5F5F5]">
+                <div className="p-12 bg-[#F8F7F5] border border-[#E7E4DF] text-center space-y-3">
+                  <p className="font-code text-xs uppercase tracking-[0.22em] text-[#111111]">
                     NO PUBLISHED PRODUCTS IN THIS CHAPTER YET
                   </p>
-                  <p className="text-sm text-[#BFC3C9]">
+                  <p className="text-sm text-[#57534E]">
                     Products for Chapter {chapter.number} will appear here once published in the
-                    NOVERTH Admin Dashboard.
+                    Admin Dashboard.
                   </p>
                 </div>
               )}
             </>
           ) : (
             <div className="grid lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#14243D]/60 border border-[#BFC3C9]/30 font-code text-[11px] uppercase tracking-[0.22em] text-[#F5F5F5]">
+              <div className="lg:col-span-6 space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-[#FDF2F4] border border-[#F5C6CE] font-code text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C8102E]">
                   <Lock className="w-3.5 h-3.5" />
                   <span>CHAPTER {chapter.number} — COMING SOON</span>
                 </div>
-                <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#F5F5F5]">
+                <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-[#111111]">
                   UNRELEASED COLLECTION
                 </h2>
-                <p className="text-sm text-[#BFC3C9] leading-relaxed">
+                <p className="text-sm text-[#57534E] leading-relaxed">
                   Chapter {chapter.number} — {chapter.name} is part of the permanent Seven Chapters
                   of NOVERTH and has not been released yet. Purchases will open once this chapter is
                   officially activated.
@@ -269,13 +260,13 @@ export default async function ChapterDetailPage({
 
       {/* Related Lookbook */}
       {chapterLookbook.length > 0 && (
-        <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-[#363636]/70">
+        <section className="py-20 px-4 sm:px-6 lg:px-8 border-b border-[#E7E4DF] bg-[#F8F7F5]">
           <div className="max-w-[1280px] mx-auto space-y-10">
             <div>
-              <span className="font-code text-[11px] uppercase tracking-[0.26em] text-[#BFC3C9]/80">
+              <span className="font-code text-[11px] font-semibold uppercase tracking-[0.26em] text-[#C8102E]">
                 EDITORIAL PHOTOGRAPHY
               </span>
-              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.03em] text-[#F5F5F5] mt-1">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#111111] mt-1">
                 CHAPTER {chapter.number} LOOKBOOK
               </h2>
             </div>
@@ -283,7 +274,7 @@ export default async function ChapterDetailPage({
               {chapterLookbook.map((item) => (
                 <div
                   key={item.id}
-                  className="bg-[#121215] border border-[#363636]/70 overflow-hidden"
+                  className="bg-white border border-[#E7E4DF] overflow-hidden"
                 >
                   <div className="aspect-[3/4] overflow-hidden">
                     <img
@@ -294,11 +285,11 @@ export default async function ChapterDetailPage({
                     />
                   </div>
                   <div className="p-4">
-                    <p className="font-code text-[10px] uppercase tracking-[0.2em] text-[#F5F5F5]">
+                    <p className="font-code text-[10px] font-semibold uppercase tracking-[0.2em] text-[#111111]">
                       {item.title}
                     </p>
                     {item.caption && (
-                      <p className="text-xs text-[#BFC3C9]/75 mt-1">{item.caption}</p>
+                      <p className="text-xs text-[#57534E] mt-1">{item.caption}</p>
                     )}
                   </div>
                 </div>
@@ -308,20 +299,20 @@ export default async function ChapterDetailPage({
         </section>
       )}
 
-      {/* Prev / Next Chapter Navigation */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8">
+      {/* Prev / Next Chapter */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
         <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
           {prevChapter ? (
             <Link
               href={`/chapters/${prevChapter.slug}`}
               className="inline-flex items-center gap-3 text-left group"
             >
-              <ArrowLeft className="w-4 h-4 text-[#BFC3C9] group-hover:text-[#F5F5F5]" />
+              <ArrowLeft className="w-4 h-4 text-[#8C8680] group-hover:text-[#C8102E] transition-colors" />
               <div>
-                <span className="font-code text-[10px] uppercase tracking-[0.2em] text-[#BFC3C9]/70 block">
+                <span className="font-code text-[10px] uppercase tracking-[0.2em] text-[#8C8680] block">
                   PREVIOUS CHAPTER
                 </span>
-                <span className="font-display text-base font-semibold uppercase tracking-[0.08em] text-[#F5F5F5]">
+                <span className="font-display text-base font-semibold uppercase tracking-[0.06em] text-[#111111] group-hover:text-[#C8102E] transition-colors">
                   CHAPTER {prevChapter.number} — {prevChapter.name}
                 </span>
               </div>
@@ -336,14 +327,14 @@ export default async function ChapterDetailPage({
               className="inline-flex items-center gap-3 text-right group"
             >
               <div>
-                <span className="font-code text-[10px] uppercase tracking-[0.2em] text-[#BFC3C9]/70 block">
+                <span className="font-code text-[10px] uppercase tracking-[0.2em] text-[#8C8680] block">
                   NEXT CHAPTER
                 </span>
-                <span className="font-display text-base font-semibold uppercase tracking-[0.08em] text-[#F5F5F5]">
+                <span className="font-display text-base font-semibold uppercase tracking-[0.06em] text-[#111111] group-hover:text-[#C8102E] transition-colors">
                   CHAPTER {nextChapter.number} — {nextChapter.name}
                 </span>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#BFC3C9] group-hover:text-[#F5F5F5]" />
+              <ArrowRight className="w-4 h-4 text-[#8C8680] group-hover:text-[#C8102E] transition-colors" />
             </Link>
           ) : (
             <div />

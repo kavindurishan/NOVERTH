@@ -1,45 +1,57 @@
 @import "tailwindcss";
 
 :root {
-  --obsidian: #0d0d0d;
-  --pure-white: #f5f5f5;
-  --midnight-navy: #14243d;
-  --charcoal: #363636;
-  --metallic-silver: #bfc3c9;
-  --brand-blue: #0095ff;
-  --surface: #121215;
-  --surface-elevated: #17171b;
+  --canvas: #ffffff;
+  --canvas-warm: #f8f7f5;
+  --surface: #f4f2ef;
+  --surface-elevated: #ffffff;
+  --ink: #111111;
+  --ink-muted: #57534e;
+  --ink-subtle: #8c8680;
+  --border-hairline: #e7e4df;
+  --border-strong: #d4cfc8;
+  --crimson: #c8102e;
+  --crimson-dark: #9e0b22;
+  --crimson-soft: #fdf2f4;
+  --crimson-border: #f5c6ce;
 }
 
 @theme inline {
-  --color-obsidian: #0d0d0d;
-  --color-pure-white: #f5f5f5;
-  --color-midnight-navy: #14243d;
-  --color-charcoal: #363636;
-  --color-metallic-silver: #bfc3c9;
-  --color-brand-blue: #0095ff;
+  --color-canvas: #ffffff;
+  --color-canvas-warm: #f8f7f5;
+  --color-surface: #f4f2ef;
+  --color-ink: #111111;
+  --color-ink-muted: #57534e;
+  --color-crimson: #c8102e;
+  --color-crimson-dark: #9e0b22;
+  --color-crimson-soft: #fdf2f4;
   --font-heading: var(--font-space-grotesk), system-ui, sans-serif;
   --font-subheading: var(--font-montserrat), system-ui, sans-serif;
   --font-body: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-serif-editorial: var(--font-cormorant), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--obsidian);
-  color: var(--pure-white);
-  overflow-x: hidden;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
   max-width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
-  background-color: var(--obsidian);
-  color: var(--pure-white);
+  background-color: var(--canvas);
+  color: var(--ink);
   font-family: var(--font-inter), system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 h1,
@@ -56,46 +68,20 @@ h2,
   font-family: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
 ::selection {
-  background-color: #14243d;
-  color: #f5f5f5;
+  background-color: #c8102e;
+  color: #ffffff;
 }
 
-.bg-editorial-grid {
+.bg-atelier-grid {
   background-image:
-    linear-gradient(to right, rgba(191, 195, 201, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(191, 195, 201, 0.04) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-@keyframes noverth-bubble-rise {
-  0% {
-    transform: translate3d(0, 110vh, 0) scale(0.85);
-    opacity: 0;
-  }
-  10% {
-    opacity: var(--bubble-opacity, 0.55);
-  }
-  85% {
-    opacity: var(--bubble-opacity, 0.55);
-  }
-  100% {
-    transform: translate3d(var(--bubble-drift, 30px), -18vh, 0) scale(1.08);
-    opacity: 0;
-  }
-}
-
-@keyframes noverth-orb-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  33% {
-    transform: translate3d(32px, -24px, 0) scale(1.08);
-  }
-  66% {
-    transform: translate3d(-24px, 18px, 0) scale(0.95);
-  }
+    linear-gradient(to right, rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
 @keyframes noverth-marquee {
@@ -112,26 +98,41 @@ h2,
     transform: scale(1);
   }
   100% {
-    transform: scale(1.07);
+    transform: scale(1.06);
   }
 }
 
-.animate-bubble-rise {
-  animation-name: noverth-bubble-rise;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform, opacity;
+@keyframes noverth-logo-sheen {
+  0%,
+  72% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  76% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
 }
 
-.animate-orb-drift {
-  animation: noverth-orb-drift 18s ease-in-out infinite;
-  will-change: transform;
+@keyframes noverth-logo-hover-slash {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: noverth-marquee 34s linear infinite;
+  animation: noverth-marquee 32s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -139,29 +140,32 @@ h2,
 }
 
 .animate-ken-burns {
-  animation: noverth-ken-burns 22s ease-out forwards;
+  animation: noverth-ken-burns 20s ease-out forwards;
+}
+
+.animate-logo-sheen {
+  animation: noverth-logo-sheen 6.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.group:hover .logo-hover-slash {
+  animation: noverth-logo-hover-slash 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-bubble-rise,
-  .animate-orb-drift,
   .animate-marquee,
-  .animate-ken-burns {
+  .animate-ken-burns,
+  .animate-logo-sheen {
+    animation: none !important;
+  }
+  .group:hover .logo-hover-slash {
     animation: none !important;
   }
 }
 
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0d0d0d;
-}
-::-webkit-scrollbar-thumb {
-  background: #363636;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #bfc3c9;
+  display: none;
+  width: 0;
+  height: 0;
 }

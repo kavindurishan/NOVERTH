@@ -2,31 +2,44 @@
 
 import React from "react";
 import Link from "next/link";
+import { NoverthAnimatedLogo } from "./NoverthAnimatedLogo";
 
 interface BrandLogoProps {
   variant?: "nav" | "footer";
+  tone?: "dark" | "light";
   scrolled?: boolean;
 }
 
-export function BrandLogo({ variant = "nav", scrolled = false }: BrandLogoProps) {
+export function BrandLogo({
+  variant = "nav",
+  tone = "dark",
+  scrolled = false,
+}: BrandLogoProps) {
   const isFooter = variant === "footer";
 
   const sizeClass = isFooter
-    ? "h-11 sm:h-14 md:h-16"
+    ? "h-10 sm:h-12"
     : scrolled
-      ? "h-8 sm:h-10 md:h-11"
-      : "h-9 sm:h-11 md:h-13";
+      ? "h-7 sm:h-8"
+      : "h-8 sm:h-9";
 
   return (
     <Link
       href="/"
       aria-label="NOVERTH Home"
-      className="group relative inline-flex items-center shrink-0 focus:outline-none"
+      className="group relative inline-flex flex-col items-start shrink-0 focus:outline-none py-1"
     >
-      <img
-        src="/images/brand/logo-noverth.png"
-        alt="NOVERTH — Be Your Own Standard"
-        className={`w-auto object-contain mix-blend-screen select-none transition-all duration-300 ease-out group-hover:scale-[1.04] group-hover:brightness-110 ${sizeClass}`}
+      <NoverthAnimatedLogo
+        imgClassName={`transition-[height] duration-300 ease-out ${sizeClass}`}
+        tone={tone}
+        mode="brand"
+        interactive={true}
+      />
+
+      {/* Precision crimson underline reveal on hover */}
+      <span
+        aria-hidden="true"
+        className="mt-0.5 h-[1.5px] w-full origin-left scale-x-0 bg-[#C8102E] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
       />
     </Link>
   );

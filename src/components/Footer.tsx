@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { BrandLogo } from "./BrandLogo";
 import type { StoreSettings } from "@/types";
-import { Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Mail, MapPin, Phone, ShieldCheck, ArrowUpRight } from "lucide-react";
 
 function WhatsAppIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -66,146 +66,92 @@ export function Footer() {
   const emailDisplay = settings?.contactEmail || "krmgroup.sl@gmail.com";
 
   return (
-    <footer className="relative overflow-hidden bg-[#05070D] border-t border-[#0095FF]/20 text-[#94A3B8]">
-      {/* Subtle ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/3 w-[640px] h-52 rounded-full blur-[130px] opacity-20"
-        style={{ background: "radial-gradient(circle, #0095FF 0%, #14243D 55%, transparent 80%)" }}
-      />
-
-      <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 sm:pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 pb-10 sm:pb-14 border-b border-white/[0.08]">
-          {/* Col 1: Brand Column */}
+    <footer className="bg-[#F8F7F5] border-t border-[#E7E4DF] text-[#57534E]">
+      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#E7E4DF]">
+          {/* Col 1: Brand */}
           <div className="lg:col-span-3 space-y-5">
             <div className="space-y-3">
-              <BrandLogo variant="footer" />
-              <div className="h-[1px] w-full max-w-[220px] bg-gradient-to-r from-[#0095FF] via-[#C9B382] to-transparent" />
-              <p className="inline-flex items-center gap-2 font-code text-[10px] uppercase tracking-[0.22em] text-[#C9B382]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#C9B382]" />
-                <span>DARK LUXURY STREETWEAR</span>
+              <BrandLogo variant="footer" tone="dark" />
+              <div className="h-[2px] w-14 bg-[#C8102E]" />
+              <p className="font-code text-[10px] uppercase tracking-[0.22em] text-[#C8102E] font-semibold">
+                CONTEMPORARY STREETWEAR HOUSE
               </p>
             </div>
 
-            <p className="text-[13px] text-[#94A3B8] leading-relaxed">
+            <p className="text-[13px] text-[#57534E] leading-relaxed">
               Sri Lankan lifestyle &amp; streetwear house built around ambition, individuality, and
-              personal evolution. Seven permanent chapters crafted in strictly limited editions.
+              personal evolution. Seven permanent chapters crafted in limited editions.
             </p>
 
-            {/* Authenticity / Limited Edition Badge Box */}
-            <div className="p-3.5 rounded-xl bg-[#C9B382]/[0.06] border border-[#C9B382]/30 flex items-center gap-3">
-              <ShieldCheck className="w-5 h-5 text-[#C9B382] shrink-0" />
+            <div className="p-3.5 bg-white border border-[#E7E4DF] flex items-center gap-3">
+              <ShieldCheck className="w-5 h-5 text-[#C8102E] shrink-0" />
               <div className="leading-tight">
-                <p className="font-code text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C9B382]">
+                <p className="font-code text-[10px] font-semibold uppercase tracking-[0.16em] text-[#111111]">
                   STRICTLY LIMITED RUNS
                 </p>
-                <p className="font-code text-[9px] uppercase tracking-[0.14em] text-[#E2E8F0]/80 mt-0.5">
+                <p className="font-code text-[9px] uppercase tracking-[0.14em] text-[#57534E] mt-0.5">
                   ZERO RESTOCKS • ARCHIVED DROPS
                 </p>
               </div>
             </div>
-
-            <p className="font-code text-[10px] tracking-wider text-[#64748B]">
-              Drop 001: The Origin · Sri Lanka
-            </p>
           </div>
 
           {/* Col 2: The Chapters */}
           <div className="lg:col-span-2">
-            <h3 className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9B382] mb-5">
+            <h3 className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#111111] mb-5">
               THE CHAPTERS
             </h3>
-            <ul className="space-y-3 text-[13px]">
-              <li>
-                <Link href="/chapters/the-origin" className="hover:text-[#F5F5F5] transition-colors">
-                  01 — The Origin
-                </Link>
-              </li>
-              <li>
-                <Link href="/chapters/the-vision" className="hover:text-[#F5F5F5] transition-colors">
-                  02 — The Vision
-                </Link>
-              </li>
-              <li>
-                <Link href="/chapters/silent-ambition" className="hover:text-[#F5F5F5] transition-colors">
-                  03 — Silent Ambition
-                </Link>
-              </li>
-              <li>
-                <Link href="/chapters/the-struggle" className="hover:text-[#F5F5F5] transition-colors">
-                  04 — The Struggle
-                </Link>
-              </li>
-              <li>
-                <Link href="/chapters/the-rise" className="hover:text-[#F5F5F5] transition-colors">
-                  05 — The Rise
-                </Link>
-              </li>
-              <li>
-                <Link href="/chapters/limitless" className="hover:text-[#F5F5F5] transition-colors">
-                  06 — Limitless
-                </Link>
-              </li>
-              <li>
-                <Link href="/chapters/the-legacy" className="hover:text-[#F5F5F5] transition-colors">
-                  07 — The Legacy
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-[13px]">
+              {[
+                { href: "/chapters/the-origin", label: "01 — The Origin" },
+                { href: "/chapters/the-vision", label: "02 — The Vision" },
+                { href: "/chapters/silent-ambition", label: "03 — Silent Ambition" },
+                { href: "/chapters/the-struggle", label: "04 — The Struggle" },
+                { href: "/chapters/the-rise", label: "05 — The Rise" },
+                { href: "/chapters/limitless", label: "06 — Limitless" },
+                { href: "/chapters/the-legacy", label: "07 — The Legacy" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-[#C8102E] transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Col 3: Quick Navigation */}
           <div className="lg:col-span-2">
-            <h3 className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9B382] mb-5">
-              QUICK NAVIGATION
+            <h3 className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#111111] mb-5">
+              NAVIGATION
             </h3>
-            <ul className="space-y-3 text-[13px]">
-              <li>
-                <Link href="/" className="hover:text-[#F5F5F5] transition-colors">
-                  Home Overview
-                </Link>
-              </li>
-              <li>
-                <Link href="/shop" className="hover:text-[#F5F5F5] transition-colors">
-                  Shop Collection
-                </Link>
-              </li>
-              <li>
-                <Link href="/our-story" className="hover:text-[#F5F5F5] transition-colors">
-                  Our Story
-                </Link>
-              </li>
-              <li>
-                <Link href="/lookbook" className="hover:text-[#F5F5F5] transition-colors">
-                  Editorial Lookbook
-                </Link>
-              </li>
-              <li>
-                <Link href="/track-order" className="hover:text-[#F5F5F5] transition-colors">
-                  Track Your Order
-                </Link>
-              </li>
-              <li>
-                <Link href="/policies/delivery" className="hover:text-[#F5F5F5] transition-colors">
-                  Delivery &amp; Returns
-                </Link>
-              </li>
-              <li>
-                <Link href="/contact" className="hover:text-[#F5F5F5] transition-colors">
-                  Contact Studio
-                </Link>
-              </li>
+            <ul className="space-y-2.5 text-[13px]">
+              {[
+                { href: "/", label: "Home" },
+                { href: "/shop", label: "Shop Collection" },
+                { href: "/our-story", label: "Our Story" },
+                { href: "/lookbook", label: "Editorial Lookbook" },
+                { href: "/track-order", label: "Track Your Order" },
+                { href: "/policies/delivery", label: "Delivery Info" },
+                { href: "/policies/returns", label: "Returns & Exchanges" },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-[#C8102E] transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Col 4: Connect With Us */}
+          {/* Col 4: Connect */}
           <div className="lg:col-span-2 space-y-5">
-            <h3 className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9B382]">
-              CONNECT WITH US
+            <h3 className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#111111]">
+              FOLLOW US
             </h3>
-            <p className="text-[13px] text-[#94A3B8] leading-relaxed">
-              Follow NOVERTH on official networks for live drop alerts, chapter releases &amp;
-              behind-the-scenes archive visuals.
+            <p className="text-[13px] text-[#57534E] leading-relaxed">
+              Official NOVERTH channels for drop alerts, chapter releases &amp; editorial campaigns.
             </p>
             <div className="flex items-center gap-2 pt-1">
               <a
@@ -213,7 +159,7 @@ export function Footer() {
                 target={settings?.instagramUrl ? "_blank" : undefined}
                 rel={settings?.instagramUrl ? "noopener noreferrer" : undefined}
                 aria-label="NOVERTH Instagram"
-                className="w-9 h-9 rounded-xl bg-[#0F1626] border border-white/10 text-[#CBD5E1] hover:border-[#E1306C] hover:text-[#E1306C] hover:bg-[#E1306C]/15 hover:shadow-[0_0_16px_rgba(225,48,108,0.35)] active:border-[#E1306C] active:text-[#E1306C] active:bg-[#E1306C]/20 focus-visible:border-[#E1306C] focus-visible:text-[#E1306C] flex items-center justify-center transition-all shrink-0"
+                className="w-9 h-9 bg-white border border-[#E7E4DF] text-[#111111] hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white flex items-center justify-center transition-all"
               >
                 <InstagramIcon className="w-4 h-4" />
               </a>
@@ -222,7 +168,7 @@ export function Footer() {
                 target={settings?.facebookUrl ? "_blank" : undefined}
                 rel={settings?.facebookUrl ? "noopener noreferrer" : undefined}
                 aria-label="NOVERTH Facebook"
-                className="w-9 h-9 rounded-xl bg-[#0F1626] border border-white/10 text-[#CBD5E1] hover:border-[#1877F2] hover:text-[#1877F2] hover:bg-[#1877F2]/15 hover:shadow-[0_0_16px_rgba(24,119,242,0.35)] active:border-[#1877F2] active:text-[#1877F2] active:bg-[#1877F2]/20 focus-visible:border-[#1877F2] focus-visible:text-[#1877F2] flex items-center justify-center transition-all shrink-0"
+                className="w-9 h-9 bg-white border border-[#E7E4DF] text-[#111111] hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white flex items-center justify-center transition-all"
               >
                 <FacebookIcon className="w-4 h-4" />
               </a>
@@ -231,7 +177,7 @@ export function Footer() {
                 target={settings?.tiktokUrl ? "_blank" : undefined}
                 rel={settings?.tiktokUrl ? "noopener noreferrer" : undefined}
                 aria-label="NOVERTH TikTok"
-                className="w-9 h-9 rounded-xl bg-[#0F1626] border border-white/10 text-[#CBD5E1] hover:border-[#FE2C55] hover:text-[#FE2C55] hover:bg-[#FE2C55]/15 hover:shadow-[0_0_16px_rgba(254,44,85,0.35)] active:border-[#FE2C55] active:text-[#FE2C55] active:bg-[#FE2C55]/20 focus-visible:border-[#FE2C55] focus-visible:text-[#FE2C55] flex items-center justify-center transition-all shrink-0"
+                className="w-9 h-9 bg-white border border-[#E7E4DF] text-[#111111] hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white flex items-center justify-center transition-all"
               >
                 <TikTokIcon className="w-4 h-4" />
               </a>
@@ -240,89 +186,92 @@ export function Footer() {
                 target={whatsappDigits ? "_blank" : undefined}
                 rel={whatsappDigits ? "noopener noreferrer" : undefined}
                 aria-label="NOVERTH WhatsApp"
-                className="w-9 h-9 rounded-xl bg-[#0F1626] border border-white/10 text-[#CBD5E1] hover:border-[#25D366] hover:text-[#25D366] hover:bg-[#25D366]/15 hover:shadow-[0_0_16px_rgba(37,211,102,0.35)] active:border-[#25D366] active:text-[#25D366] active:bg-[#25D366]/20 focus-visible:border-[#25D366] focus-visible:text-[#25D366] flex items-center justify-center transition-all shrink-0"
+                className="w-9 h-9 bg-white border border-[#E7E4DF] text-[#111111] hover:border-[#C8102E] hover:bg-[#C8102E] hover:text-white flex items-center justify-center transition-all"
               >
                 <WhatsAppIcon className="w-[18px] h-[18px]" />
               </a>
             </div>
+            <div className="pt-2 space-y-1.5 text-xs">
+              <Link href="/policies/privacy" className="block hover:text-[#C8102E] transition-colors">
+                Privacy Policy
+              </Link>
+              <Link href="/policies/terms" className="block hover:text-[#C8102E] transition-colors">
+                Terms &amp; Conditions
+              </Link>
+            </div>
           </div>
 
-          {/* Col 5: 24/7 Drop Concierge */}
+          {/* Col 5: Studio Concierge */}
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#C9B382]">
-              24/7 DROP CONCIERGE
+            <h3 className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#111111]">
+              STUDIO CONCIERGE
             </h3>
-            <p className="text-[13px] text-[#94A3B8] leading-relaxed">
-              Assisting limited drop orders, sizing inquiries &amp; islandwide courier dispatch.
-            </p>
 
             <div className="space-y-2.5">
-              {/* General Hotline Card */}
               <a
                 href={settings?.contactPhone ? `tel:${settings.contactPhone}` : "/contact"}
-                className="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-[#0B1120] border border-white/[0.08] hover:border-[#C9B382]/50 transition-colors"
+                className="group flex items-center gap-3.5 px-4 py-3 bg-white border border-[#E7E4DF] hover:border-[#C8102E] transition-colors"
               >
-                <span className="w-8 h-8 rounded-full bg-[#05070D] border border-white/20 flex items-center justify-center text-[#F5F5F5] shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#FDF2F4] flex items-center justify-center text-[#C8102E] shrink-0">
                   <Phone className="w-3.5 h-3.5" />
                 </span>
-                <div className="min-w-0">
-                  <span className="font-code text-[9px] uppercase tracking-[0.16em] text-[#94A3B8] block">
-                    GENERAL HOTLINE
+                <div className="min-w-0 flex-1">
+                  <span className="font-code text-[9px] uppercase tracking-[0.16em] text-[#8C8680] block">
+                    HOTLINE
                   </span>
-                  <span className="font-code text-xs font-semibold text-[#C9B382] truncate block">
+                  <span className="font-code text-xs font-semibold text-[#111111] group-hover:text-[#C8102E] truncate block transition-colors">
                     {phoneDisplay}
                   </span>
                 </div>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#8C8680] group-hover:text-[#C8102E] shrink-0" />
               </a>
 
-              {/* WhatsApp Dispatch Desk Card (Official Green WhatsApp Icon) */}
               <a
                 href={whatsappHref}
                 target={whatsappDigits ? "_blank" : undefined}
                 rel={whatsappDigits ? "noopener noreferrer" : undefined}
-                className="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-[#0B1120] border border-white/[0.08] hover:border-[#25D366]/60 transition-colors"
+                className="group flex items-center gap-3.5 px-4 py-3 bg-white border border-[#E7E4DF] hover:border-[#C8102E] transition-colors"
               >
-                <span className="w-8 h-8 rounded-full bg-[#25D366] flex items-center justify-center text-white shrink-0 shadow-[0_0_14px_rgba(37,211,102,0.35)]">
+                <span className="w-8 h-8 rounded-full bg-[#C8102E] flex items-center justify-center text-white shrink-0">
                   <WhatsAppIcon className="w-4 h-4" />
                 </span>
-                <div className="min-w-0">
-                  <span className="font-code text-[9px] uppercase tracking-[0.16em] text-[#94A3B8] block">
+                <div className="min-w-0 flex-1">
+                  <span className="font-code text-[9px] uppercase tracking-[0.16em] text-[#8C8680] block">
                     WHATSAPP ORDER DESK
                   </span>
-                  <span className="font-code text-xs font-semibold text-[#25D366] truncate block">
+                  <span className="font-code text-xs font-semibold text-[#111111] group-hover:text-[#C8102E] truncate block transition-colors">
                     {whatsappDisplay}
                   </span>
                 </div>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#8C8680] group-hover:text-[#C8102E] shrink-0" />
               </a>
 
-              {/* Studio Email Card */}
               <a
                 href={`mailto:${emailDisplay}`}
-                className="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-[#0B1120] border border-white/[0.08] hover:border-[#0095FF]/50 transition-colors"
+                className="group flex items-center gap-3.5 px-4 py-3 bg-white border border-[#E7E4DF] hover:border-[#C8102E] transition-colors"
               >
-                <span className="w-8 h-8 rounded-full bg-[#05070D] border border-white/20 flex items-center justify-center text-[#F5F5F5] shrink-0">
+                <span className="w-8 h-8 rounded-full bg-[#F8F7F5] border border-[#E7E4DF] flex items-center justify-center text-[#111111] shrink-0">
                   <Mail className="w-3.5 h-3.5" />
                 </span>
-                <div className="min-w-0">
-                  <span className="font-code text-[9px] uppercase tracking-[0.16em] text-[#94A3B8] block">
-                    STUDIO &amp; ORDER EMAIL
+                <div className="min-w-0 flex-1">
+                  <span className="font-code text-[9px] uppercase tracking-[0.16em] text-[#8C8680] block">
+                    STUDIO EMAIL
                   </span>
-                  <span className="font-code text-xs text-[#F5F5F5] truncate block">
+                  <span className="font-code text-xs text-[#111111] truncate block">
                     {emailDisplay}
                   </span>
                 </div>
               </a>
 
-              {/* Studio Location Card */}
-              <div className="flex items-center gap-3.5 px-4 py-3 rounded-xl bg-[#0B1120] border border-white/[0.08]">
-                <span className="w-8 h-8 rounded-full bg-[#05070D] border border-white/20 flex items-center justify-center text-[#F5F5F5] shrink-0">
+              <div className="flex items-center gap-3.5 px-4 py-3 bg-white border border-[#E7E4DF]">
+                <span className="w-8 h-8 rounded-full bg-[#F8F7F5] border border-[#E7E4DF] flex items-center justify-center text-[#111111] shrink-0">
                   <MapPin className="w-3.5 h-3.5" />
                 </span>
                 <div className="min-w-0">
-                  <span className="font-code text-[9px] uppercase tracking-[0.16em] text-[#94A3B8] block">
+                  <span className="font-code text-[9px] uppercase tracking-[0.16em] text-[#8C8680] block">
                     STUDIO LOCATION
                   </span>
-                  <span className="text-xs text-[#E2E8F0] block">
+                  <span className="text-xs text-[#111111] block">
                     {settings?.studioLocation || "KRM Group, Nugegoda, Sri Lanka"}
                   </span>
                 </div>
@@ -331,20 +280,20 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright & KRM Group Attribution Bar */}
-        <div className="pt-8 grid grid-cols-1 md:grid-cols-3 items-center gap-5 text-xs text-[#64748B]">
+        {/* Bottom Copyright Bar */}
+        <div className="pt-8 grid grid-cols-1 md:grid-cols-3 items-center gap-5 text-xs text-[#8C8680]">
           <div className="flex items-center justify-center md:justify-start gap-4">
             <p>© {new Date().getFullYear()} NOVERTH. All Rights Reserved.</p>
             <Link
               href="/admin"
-              className="font-code text-[10px] uppercase tracking-widest text-[#64748B] hover:text-[#0095FF] transition-colors"
+              className="font-code text-[10px] uppercase tracking-widest text-[#8C8680] hover:text-[#C8102E] transition-colors"
             >
               Admin
             </Link>
           </div>
 
-          <p className="text-center font-code text-[11px] uppercase tracking-[0.2em] text-[#BFC3C9]/80">
-            NOVERTH — <span className="text-[#0095FF]">BE YOUR OWN STANDARD.</span>
+          <p className="text-center font-code text-[11px] uppercase tracking-[0.2em] text-[#57534E]">
+            NOVERTH — <span className="text-[#C8102E] font-semibold">BE YOUR OWN STANDARD.</span>
           </p>
 
           <div className="flex justify-center md:justify-end">
@@ -352,20 +301,20 @@ export function Footer() {
               href="https://krm-group.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 sm:whitespace-nowrap text-[10px] sm:text-[11px] text-[#94A3B8] hover:text-[#CBD5E1] transition-colors text-center"
+              className="group inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-2 sm:whitespace-nowrap text-[10px] sm:text-[11px] text-[#57534E] hover:text-[#111111] transition-colors text-center"
             >
               <img
-                src="/images/brand/krm-logo.png"
-                alt="KRM Group"
-                className="h-4 w-auto shrink-0 object-contain invert hue-rotate-180 brightness-125 group-hover:brightness-150 transition-all"
+                src="/images/brand/krm-technologies-logo.png"
+                alt="KRM Technologies"
+                className="h-4 w-auto shrink-0 object-contain mix-blend-multiply"
               />
               <span>
                 Engineered by{" "}
-                <span className="font-semibold text-[#29B6F6] group-hover:text-[#38BDF8] transition-colors">
+                <span className="font-semibold text-[#0066FF] group-hover:text-[#0052CC] transition-colors">
                   KRM Technologies
                 </span>
-                <span className="mx-1 text-[#64748B]">·</span>A{" "}
-                <span className="font-semibold text-[#F5F5F5]">KRM Group</span> Company
+                <span className="mx-1 text-[#8C8680]">·</span>A{" "}
+                <span className="font-semibold text-[#111111]">KRM Group</span> Company
               </span>
             </a>
           </div>

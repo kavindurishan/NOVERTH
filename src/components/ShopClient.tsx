@@ -34,7 +34,6 @@ export function ShopClient({
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc">("featured");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
-  // Sync state when navigating between category/filter URLs (e.g. from Navbar or Mobile Drawer)
   useEffect(() => {
     setProductType(initialType);
     setChapterSlug(initialChapter);
@@ -120,15 +119,14 @@ export function ShopClient({
   };
 
   const typeTabs = [
-    { key: "ALL", label: "All Products" },
+    { key: "ALL", label: "All Pieces" },
     { key: "REGULAR_TSHIRT", label: "Regular T-Shirts" },
     { key: "OVERSIZED_TSHIRT", label: "Oversized T-Shirts" },
     { key: "HOODIE", label: "Hoodies" },
   ];
 
   return (
-    <div className="bg-[#0D0D0D] text-[#F5F5F5] min-h-screen">
-      {/* Header */}
+    <div className="bg-white text-[#111111] min-h-screen">
       <PageHeroBanner
         image="/images/editorial/hero-shop.jpg"
         imageAlt="NOVERTH Collection Studio"
@@ -138,22 +136,22 @@ export function ShopClient({
         compact
       >
         <div className="relative w-full max-w-md pt-2">
-          <Search className="w-4 h-4 text-[#BFC3C9]/70 absolute left-3.5 top-1/2 -translate-y-1/2 mt-1" />
+          <Search className="w-4 h-4 text-[#8C8680] absolute left-3.5 top-1/2 -translate-y-1/2 mt-1" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search name or design code..."
             aria-label="Search products"
-            className="w-full bg-[#121215]/80 backdrop-blur-md border border-[#363636] pl-10 pr-4 py-3.5 text-xs font-code tracking-wider text-[#F5F5F5] placeholder:text-[#BFC3C9]/60 focus:outline-none focus:border-[#0095ff] transition-colors"
+            className="w-full bg-white border border-[#E7E4DF] pl-10 pr-4 py-3 text-xs font-code tracking-wider text-[#111111] placeholder:text-[#8C8680] focus:outline-none focus:border-[#C8102E] transition-colors"
           />
         </div>
       </PageHeroBanner>
 
       {/* Filters */}
-      <section className="py-6 px-4 sm:px-6 lg:px-8 border-b border-[#363636]/70 bg-[#121215]/40">
-        <div className="max-w-[1380px] mx-auto space-y-5">
-          {/* Row 1: Product Types + Special */}
+      <section className="py-5 px-4 sm:px-6 lg:px-8 border-b border-[#E7E4DF] bg-[#F8F7F5]">
+        <div className="max-w-[1380px] mx-auto space-y-4">
+          {/* Row 1 */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               {typeTabs.map((tab) => (
@@ -166,8 +164,8 @@ export function ShopClient({
                   }}
                   className={`px-4 py-2 font-code text-[11px] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                     productType === tab.key && specialFilter === "ALL"
-                      ? "bg-[#F5F5F5] text-[#0D0D0D] border-[#F5F5F5] font-semibold"
-                      : "bg-[#0D0D0D] text-[#BFC3C9] border-[#363636] hover:border-[#F5F5F5]"
+                      ? "bg-[#C8102E] text-white border-[#C8102E] font-semibold"
+                      : "bg-white text-[#111111] border-[#E7E4DF] hover:border-[#C8102E]"
                   }`}
                 >
                   {tab.label}
@@ -178,8 +176,8 @@ export function ShopClient({
                 onClick={() => setSpecialFilter(specialFilter === "new" ? "ALL" : "new")}
                 className={`px-4 py-2 font-code text-[11px] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                   specialFilter === "new"
-                    ? "bg-[#14243D] text-[#F5F5F5] border-[#BFC3C9]"
-                    : "bg-[#0D0D0D] text-[#BFC3C9] border-[#363636] hover:border-[#F5F5F5]"
+                    ? "bg-[#111111] text-white border-[#111111] font-semibold"
+                    : "bg-white text-[#57534E] border-[#E7E4DF] hover:border-[#111111]"
                 }`}
               >
                 New Arrivals
@@ -189,8 +187,8 @@ export function ShopClient({
                 onClick={() => setSpecialFilter(specialFilter === "limited" ? "ALL" : "limited")}
                 className={`px-4 py-2 font-code text-[11px] uppercase tracking-[0.16em] border transition-colors cursor-pointer ${
                   specialFilter === "limited"
-                    ? "bg-[#14243D] text-[#F5F5F5] border-[#BFC3C9]"
-                    : "bg-[#0D0D0D] text-[#BFC3C9] border-[#363636] hover:border-[#F5F5F5]"
+                    ? "bg-[#111111] text-white border-[#111111] font-semibold"
+                    : "bg-white text-[#57534E] border-[#E7E4DF] hover:border-[#111111]"
                 }`}
               >
                 Limited Editions
@@ -201,9 +199,9 @@ export function ShopClient({
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen((prev) => !prev)}
-                className="md:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-[#0D0D0D] border border-[#363636] text-[#F5F5F5] font-code text-[11px] uppercase tracking-wider cursor-pointer"
+                className="md:hidden inline-flex items-center gap-2 px-3.5 py-2 bg-white border border-[#E7E4DF] text-[#111111] font-code text-[11px] uppercase tracking-wider cursor-pointer"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5 text-[#0095FF]" />
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#C8102E]" />
                 <span>FILTERS</span>
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform ${
@@ -213,14 +211,14 @@ export function ShopClient({
               </button>
 
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="hidden md:block w-3.5 h-3.5 text-[#BFC3C9]" />
+                <SlidersHorizontal className="hidden md:block w-3.5 h-3.5 text-[#8C8680]" />
                 <select
                   value={sortBy}
                   onChange={(e) =>
                     setSortBy(e.target.value as "featured" | "price-asc" | "price-desc")
                   }
                   aria-label="Sort products"
-                  className="bg-[#0D0D0D] border border-[#363636] px-3 py-2 font-code text-[11px] uppercase text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+                  className="bg-white border border-[#E7E4DF] px-3 py-2 font-code text-[11px] uppercase text-[#111111] focus:outline-none focus:border-[#C8102E]"
                 >
                   <option value="featured">Sort: Featured</option>
                   <option value="price-asc">Price: Low to High</option>
@@ -230,17 +228,17 @@ export function ShopClient({
             </div>
           </div>
 
-          {/* Row 2: Chapter, Size, Color, Availability, Max Price */}
+          {/* Row 2 */}
           <div
             className={`${
               mobileFiltersOpen ? "grid" : "hidden md:grid"
-            } grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-2 border-t border-[#363636]/50`}
+            } grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-3 border-t border-[#E7E4DF]`}
           >
             <select
               value={chapterSlug}
               onChange={(e) => setChapterSlug(e.target.value)}
               aria-label="Filter by chapter"
-              className="bg-[#0D0D0D] border border-[#363636] px-3 py-2.5 font-code text-[11px] uppercase text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+              className="bg-white border border-[#E7E4DF] px-3 py-2.5 font-code text-[11px] uppercase text-[#111111] focus:outline-none focus:border-[#C8102E]"
             >
               <option value="ALL">Chapter: All Released</option>
               {releasedChapters.map((c) => (
@@ -254,7 +252,7 @@ export function ShopClient({
               value={selectedSize}
               onChange={(e) => setSelectedSize(e.target.value)}
               aria-label="Filter by size"
-              className="bg-[#0D0D0D] border border-[#363636] px-3 py-2.5 font-code text-[11px] uppercase text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+              className="bg-white border border-[#E7E4DF] px-3 py-2.5 font-code text-[11px] uppercase text-[#111111] focus:outline-none focus:border-[#C8102E]"
             >
               {allSizes.map((s) => (
                 <option key={s} value={s}>
@@ -267,7 +265,7 @@ export function ShopClient({
               value={selectedColor}
               onChange={(e) => setSelectedColor(e.target.value)}
               aria-label="Filter by color"
-              className="bg-[#0D0D0D] border border-[#363636] px-3 py-2.5 font-code text-[11px] uppercase text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+              className="bg-white border border-[#E7E4DF] px-3 py-2.5 font-code text-[11px] uppercase text-[#111111] focus:outline-none focus:border-[#C8102E]"
             >
               {allColors.map((c) => (
                 <option key={c} value={c}>
@@ -276,8 +274,8 @@ export function ShopClient({
               ))}
             </select>
 
-            <div className="flex items-center gap-2 bg-[#0D0D0D] border border-[#363636] px-3 py-2">
-              <span className="font-code text-[10px] uppercase text-[#BFC3C9] whitespace-nowrap">
+            <div className="flex items-center gap-2 bg-white border border-[#E7E4DF] px-3 py-2">
+              <span className="font-code text-[10px] uppercase text-[#57534E] whitespace-nowrap">
                 MAX LKR {maxPrice.toLocaleString()}
               </span>
               <input
@@ -287,18 +285,18 @@ export function ShopClient({
                 step={500}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
-                className="w-full accent-[#F5F5F5] cursor-pointer"
+                className="w-full accent-[#C8102E] cursor-pointer"
               />
             </div>
 
-            <label className="flex items-center gap-2.5 bg-[#0D0D0D] border border-[#363636] px-3 py-2.5 cursor-pointer">
+            <label className="flex items-center gap-2.5 bg-white border border-[#E7E4DF] px-3 py-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={onlyInStock}
                 onChange={(e) => setOnlyInStock(e.target.checked)}
-                className="accent-[#F5F5F5]"
+                className="accent-[#C8102E]"
               />
-              <span className="font-code text-[11px] uppercase text-[#F5F5F5]">
+              <span className="font-code text-[11px] uppercase text-[#111111]">
                 In Stock Only
               </span>
             </label>
@@ -310,13 +308,14 @@ export function ShopClient({
       <section className="py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[1380px] mx-auto space-y-6">
           <div className="flex items-center justify-between">
-            <p className="font-code text-xs uppercase tracking-[0.2em] text-[#BFC3C9]">
-              SHOWING {filtered.length} {filtered.length === 1 ? "PIECE" : "PIECES"}
+            <p className="font-code text-xs uppercase tracking-[0.2em] text-[#57534E]">
+              SHOWING <span className="text-[#111111] font-semibold">{filtered.length}</span>{" "}
+              {filtered.length === 1 ? "PIECE" : "PIECES"}
             </p>
             <button
               type="button"
               onClick={resetFilters}
-              className="inline-flex items-center gap-1.5 font-code text-[11px] uppercase tracking-wider text-[#BFC3C9] hover:text-[#F5F5F5] cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-code text-[11px] uppercase tracking-wider text-[#57534E] hover:text-[#C8102E] cursor-pointer transition-colors"
             >
               <X className="w-3.5 h-3.5" />
               <span>RESET FILTERS</span>
@@ -324,20 +323,20 @@ export function ShopClient({
           </div>
 
           {filtered.length === 0 ? (
-            <div className="py-20 px-6 bg-[#121215] border border-[#363636] text-center space-y-4">
-              <p className="font-code text-xs uppercase tracking-[0.22em] text-[#F5F5F5]">
+            <div className="py-20 px-6 bg-[#F8F7F5] border border-[#E7E4DF] text-center space-y-4">
+              <p className="font-code text-xs uppercase tracking-[0.22em] text-[#111111]">
                 NO PIECES MATCH YOUR CURRENT FILTERS
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-6 py-3 bg-[#F5F5F5] text-[#0D0D0D] font-subheading text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer"
+                className="px-6 py-3 bg-[#C8102E] hover:bg-[#9E0B22] text-white font-subheading text-xs font-semibold uppercase tracking-[0.2em] cursor-pointer transition-colors"
               >
                 RESET ALL FILTERS
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
               {filtered.map((product, index) => (
                 <ProductCard key={product.id} product={product} index={index} />
               ))}

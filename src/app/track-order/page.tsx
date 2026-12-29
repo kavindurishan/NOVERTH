@@ -77,9 +77,9 @@ function TrackOrderContent() {
   const isTerminated = order?.orderStatus === "CANCELLED" || order?.orderStatus === "RETURNED";
 
   return (
-    <div className="bg-[#0D0D0D] text-[#F5F5F5] min-h-[75vh]">
+    <div className="bg-white text-[#111111] min-h-[75vh]">
       <PageHeroBanner
-        image="/images/products/begin-regular-tee-black-back.jpg"
+        image="/images/products/begin-regular-tee-red-front.jpg"
         imageAlt="NOVERTH Order Tracking"
         eyebrow="ORDER TRACKING"
         title="TRACK YOUR ORDER"
@@ -88,45 +88,44 @@ function TrackOrderContent() {
       />
 
       <div className="max-w-4xl mx-auto py-14 px-4 sm:px-6 lg:px-8 space-y-10">
-
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#BFC3C9]/60 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#8C8680] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={orderIdInput}
               onChange={(e) => setOrderIdInput(e.target.value)}
               placeholder="ENTER ORDER ID (E.G. NVT-2026-XXXX)"
-              className="w-full bg-[#121215] border border-[#363636] pl-10 pr-4 py-3.5 font-code text-xs uppercase tracking-wider text-[#F5F5F5] focus:outline-none focus:border-[#F5F5F5]"
+              className="w-full bg-[#F8F7F5] border border-[#E7E4DF] pl-10 pr-4 py-3.5 font-code text-xs uppercase tracking-wider text-[#111111] focus:outline-none focus:border-[#C8102E]"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="px-8 py-3.5 bg-[#F5F5F5] text-[#0D0D0D] hover:bg-[#BFC3C9] font-subheading text-xs font-semibold uppercase tracking-[0.22em] transition-colors cursor-pointer"
+            className="px-8 py-3.5 bg-[#C8102E] text-white hover:bg-[#9E0B22] font-subheading text-xs font-semibold uppercase tracking-[0.22em] transition-colors cursor-pointer"
           >
             {loading ? "CHECKING..." : "TRACK"}
           </button>
         </form>
 
         {error && (
-          <div className="p-4 bg-rose-500/10 border border-rose-500/40 font-code text-xs text-rose-300">
+          <div className="p-4 bg-[#FDF2F4] border border-[#F5C6CE] font-code text-xs text-[#C8102E]">
             {error}
           </div>
         )}
 
         {order && (
-          <div className="bg-[#121215] border border-[#363636] p-6 sm:p-8 space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#363636]/70 pb-6">
+          <div className="bg-[#F8F7F5] border border-[#E7E4DF] p-6 sm:p-8 space-y-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E7E4DF] pb-6">
               <div>
-                <span className="font-code text-[11px] text-[#BFC3C9]/70">ORDER ID</span>
+                <span className="font-code text-[11px] text-[#8C8680]">ORDER ID</span>
                 <h2 className="font-display text-3xl font-bold tracking-wider">{order.id}</h2>
               </div>
               <span
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 font-code text-xs font-semibold uppercase border ${
                   isTerminated
-                    ? "bg-rose-500/10 border-rose-500/40 text-rose-400"
-                    : "bg-[#14243D]/60 border-[#BFC3C9]/40 text-[#F5F5F5]"
+                    ? "bg-[#FDF2F4] border-[#F5C6CE] text-[#C8102E]"
+                    : "bg-white border-[#C8102E] text-[#C8102E]"
                 }`}
               >
                 {isTerminated ? <XCircle className="w-4 h-4" /> : <CheckCircle2 className="w-4 h-4" />}
@@ -146,30 +145,32 @@ function TrackOrderContent() {
                       key={step.key}
                       className={`p-3 border ${
                         active
-                          ? "border-[#F5F5F5] bg-[#14243D]/40 text-[#F5F5F5]"
-                          : "border-[#363636]/70 bg-[#0D0D0D] text-[#BFC3C9]/50"
+                          ? "border-[#C8102E] bg-[#FDF2F4] text-[#C8102E]"
+                          : "border-[#E7E4DF] bg-white text-[#8C8680]"
                       }`}
                     >
                       <Icon className="w-4 h-4 mb-2" />
-                      <span className="text-[10px] tracking-wider block">{step.label}</span>
+                      <span className="text-[10px] font-semibold tracking-wider block">
+                        {step.label}
+                      </span>
                     </div>
                   );
                 })}
               </div>
             )}
 
-            {/* Courier / Tracking Information */}
             {(order.courierName || order.waybillNumber || order.trackingLink) && (
-              <div className="p-4 bg-[#0D0D0D] border border-[#363636] font-code text-xs space-y-2">
-                <p className="text-[#BFC3C9]/70 uppercase tracking-widest">COURIER &amp; WAYBILL</p>
+              <div className="p-4 bg-white border border-[#E7E4DF] font-code text-xs space-y-2">
+                <p className="text-[#8C8680] uppercase tracking-widest">COURIER &amp; WAYBILL</p>
                 {order.courierName && (
                   <p>
-                    COURIER: <span className="text-[#F5F5F5]">{order.courierName}</span>
+                    COURIER: <span className="text-[#111111] font-semibold">{order.courierName}</span>
                   </p>
                 )}
                 {order.waybillNumber && (
                   <p>
-                    WAYBILL NO: <span className="text-[#F5F5F5]">{order.waybillNumber}</span>
+                    WAYBILL NO:{" "}
+                    <span className="text-[#111111] font-semibold">{order.waybillNumber}</span>
                   </p>
                 )}
                 {order.trackingLink && (
@@ -177,7 +178,7 @@ function TrackOrderContent() {
                     href={order.trackingLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#0095ff] hover:underline pt-1"
+                    className="inline-flex items-center gap-1.5 text-[#C8102E] hover:underline pt-1"
                   >
                     <span>OPEN COURIER TRACKING</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -187,44 +188,44 @@ function TrackOrderContent() {
             )}
 
             {order.adminNote && (
-              <div className="p-4 bg-[#0D0D0D] border border-[#363636] font-code text-xs">
-                <span className="text-[#BFC3C9]/70 block mb-1">UPDATE NOTE</span>
-                <span className="text-[#F5F5F5]">{order.adminNote}</span>
+              <div className="p-4 bg-white border border-[#E7E4DF] font-code text-xs">
+                <span className="text-[#8C8680] block mb-1">UPDATE NOTE</span>
+                <span className="text-[#111111]">{order.adminNote}</span>
               </div>
             )}
 
-            <div className="grid sm:grid-cols-2 gap-6 pt-2 border-t border-[#363636]/70 font-code text-xs">
+            <div className="grid sm:grid-cols-2 gap-6 pt-2 border-t border-[#E7E4DF] font-code text-xs">
               <div className="space-y-1.5">
-                <p className="text-[#BFC3C9]/70 uppercase">DELIVERY DETAILS</p>
-                <p className="text-[#F5F5F5] font-semibold">{order.customerName}</p>
-                <p className="text-[#BFC3C9]">{order.customerPhone}</p>
-                <p className="text-[#BFC3C9]">
+                <p className="text-[#8C8680] uppercase">DELIVERY DETAILS</p>
+                <p className="text-[#111111] font-semibold">{order.customerName}</p>
+                <p className="text-[#57534E]">{order.customerPhone}</p>
+                <p className="text-[#57534E]">
                   {order.deliveryAddress}, {order.city}
                   {order.district ? `, ${order.district}` : ""}
                 </p>
               </div>
               <div className="space-y-1.5">
-                <p className="text-[#BFC3C9]/70 uppercase">PAYMENT SUMMARY</p>
-                <p className="text-[#F5F5F5] font-semibold text-base">
+                <p className="text-[#8C8680] uppercase">PAYMENT SUMMARY</p>
+                <p className="text-[#111111] font-bold text-base">
                   LKR {order.totalAmount.toLocaleString()}.00
                 </p>
                 {order.discountAmount ? (
-                  <p className="text-emerald-400">
+                  <p className="text-emerald-700 font-semibold">
                     Discount ({order.discountCode}): -LKR {order.discountAmount.toLocaleString()}
                   </p>
                 ) : null}
-                <p className="text-[#BFC3C9]">
+                <p className="text-[#57534E]">
                   Method: {order.paymentMethod.replace("_", " ")}
                 </p>
               </div>
             </div>
 
-            <div className="border-t border-[#363636]/70 pt-5 space-y-3">
-              <p className="font-code text-xs text-[#BFC3C9]/70 uppercase">ORDERED PIECES</p>
+            <div className="border-t border-[#E7E4DF] pt-5 space-y-3">
+              <p className="font-code text-xs text-[#8C8680] uppercase">ORDERED PIECES</p>
               {order.items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between text-xs bg-[#0D0D0D] p-3.5 border border-[#363636]/70"
+                  className="flex items-center justify-between text-xs bg-white p-3.5 border border-[#E7E4DF]"
                 >
                   <div className="flex items-center gap-3">
                     <img
@@ -233,13 +234,13 @@ function TrackOrderContent() {
                       className="w-10 h-12 object-cover"
                     />
                     <div>
-                      <p className="font-semibold text-[#F5F5F5]">{item.productName}</p>
-                      <p className="font-code text-[#BFC3C9]">
+                      <p className="font-semibold text-[#111111]">{item.productName}</p>
+                      <p className="font-code text-[#57534E]">
                         SIZE {item.size} • {item.color} • QTY {item.quantity}
                       </p>
                     </div>
                   </div>
-                  <span className="font-code font-semibold">
+                  <span className="font-code font-semibold text-[#111111]">
                     LKR {(item.unitPrice * item.quantity).toLocaleString()}
                   </span>
                 </div>
@@ -256,7 +257,7 @@ export default function TrackOrderPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-4xl mx-auto px-4 py-16 font-code text-xs text-[#BFC3C9]">
+        <div className="max-w-4xl mx-auto px-4 py-16 font-code text-xs text-[#57534E]">
           Loading order tracker...
         </div>
       }
