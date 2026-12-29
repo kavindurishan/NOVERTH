@@ -13,12 +13,12 @@ interface ChapterHeroHeaderProps {
   lookbook: LookbookItem[];
 }
 
+const CHAPTER_FEATURED_HERO: Record<string, string> = {
+  "the-origin": "/images/editorial/chapter-origin-hero.jpg",
+};
+
 const CHAPTER_BACKDROP_FALLBACKS: Record<string, string[]> = {
-  "the-origin": [
-    "/images/products/become-oversized-tee-white-back.jpg",
-    "/images/products/begin-regular-tee-red-front.jpg",
-    "/images/products/evolve-hoodie-black-back.jpg",
-  ],
+  "the-origin": ["/images/editorial/chapter-origin-hero.jpg"],
   "the-vision": [
     "/images/editorial/hero-chapters.jpg",
     "/images/products/begin-regular-tee-black-back.jpg",
@@ -53,8 +53,14 @@ export function ChapterHeroHeader({
   const [bgIdx, setBgIdx] = useState(0);
   const isReleased = chapter.status === "AVAILABLE";
 
-  // Collect background images from chapter cover, products, lookbook, or chapter fallbacks
+  const dedicatedHero = CHAPTER_FEATURED_HERO[chapter.slug];
+
+  // Collect background images: dedicated campaign hero takes priority; otherwise chapter cover, products, lookbook, or fallbacks
   const backdrops = useMemo<string[]>(() => {
+    if (dedicatedHero) {
+      return [dedicatedHero];
+    }
+
     const list: string[] = [];
     const seen = new Set<string>();
 
@@ -80,7 +86,7 @@ export function ChapterHeroHeader({
     }
 
     return list.slice(0, 5);
-  }, [chapter.coverImage, chapter.slug, products, lookbook]);
+  }, [dedicatedHero, chapter.coverImage, chapter.slug, products, lookbook]);
 
   const activeBg = backdrops[bgIdx % backdrops.length];
 
@@ -103,22 +109,28 @@ export function ChapterHeroHeader({
             src={activeBg}
             alt=""
             aria-hidden="true"
-            initial={{ opacity: 0, scale: 1.09 }}
-            animate={{ opacity: 0.42, scale: 1.02 }}
+            initial={{ opacity: 0, scale: 1.07 }}
+            animate={{ opacity: dedicatedHero ? 0.92 : 0.42, scale: 1.01 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full h-full object-cover object-center"
+            className={`w-full h-full object-cover ${
+              dedicatedHero ? "object-[60%_20%] animate-ken-burns" : "object-center"
+            }`}
           />
         </AnimatePresence>
 
         {/* Editorial gradient overlays for crisp text contrast */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#111111]/92 via-[#111111]/75 to-[#111111]/60"
+          className={
+            dedicatedHero
+              ? "absolute inset-0 bg-gradient-to-r from-[#0B0B0B]/90 via-[#0B0B0B]/35 to-[#0B0B0B]/50"
+              : "absolute inset-0 bg-gradient-to-r from-[#111111]/92 via-[#111111]/75 to-[#111111]/60"
+          }
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#111111]/85 via-transparent to-[#111111]/40"
+          className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/85 via-transparent to-[#0B0B0B]/35"
         />
         {/* Subtle signature crimson atmospheric glow */}
         <div
