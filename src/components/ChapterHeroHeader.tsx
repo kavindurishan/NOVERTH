@@ -198,10 +198,10 @@ export function ChapterHeroHeader({
 
     // Add chapter lookbook items
     for (const item of lookbook) {
-      if (item.image) {
+      if (item.imageUrl) {
         addFrame({
           id: `lb-${item.id}`,
-          src: item.image,
+          src: item.imageUrl,
           label: item.title || `LOOKBOOK // ${chapter.name}`,
           sublabel: item.caption || "Editorial Look",
         });
